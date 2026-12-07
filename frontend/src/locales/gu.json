@@ -194,5 +194,33 @@
       "hotel": "હોટલ",
       "other": "અન્ય"
     }
+  },
+  "healthBreeding": {
+    "recordBreeding": "પ્રજનન નોંધ ઉમેરો",
+    "breedingDate": "પ્રજનન તારીખ",
+    "method": "પદ્ધતિ",
+    "ai": "કૃત્રિમ બીજદાન (AI)",
+    "natural": "કુદરતી",
+    "sireDetails": "બુલ / સીમેન વિગત",
+    "vetOrTech": "ડોક્ટર / ટેકનિશિયન",
+    "estimatedDate": "અંદાજિત વિયાણ તારીખ",
+    "vetConfirmedDate": "વેટ દ્વારા પુષ્ટિ થયેલ તારીખ",
+    "confirmByVet": "વેટ દ્વારા પુષ્ટિ કરો",
+    "recordCalving": "વિયાણ નોંધો",
+    "calfName": "વાછરડા / પાડીનું નામ",
+    "createCalfProfile": "નવું પશુ પ્રોફાઇલ બનાવો",
+    "vaccineName": "રસીનું નામ",
+    "vaccinationDate": "રસીકરણ તારીખ",
+    "nextDueDate": "આગામી રસી તારીખ",
+    "disease": "રોગ / સમસ્યા",
+    "symptoms": "લક્ષણો",
+    "treatment": "સારવારની વિગત",
+    "medicine": "દવાઓ",
+    "cost": "ખર્ચ (₹)",
+    "recovery": {
+      "ongoing": "સારવાર ચાલુ",
+      "recovered": "સાજું થયું",
+      "chronic": "લાંબા ગાળાની"
+    }
   }
 }

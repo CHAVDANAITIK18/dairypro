@@ -140,6 +140,64 @@ export interface SalesReportsDto {
   total_outstanding: string;
 }
 
+export interface BreedingRecordDto {
+  id: string;
+  animal_id: string;
+  animal_name: string | null;
+  animal_code: string | null;
+  breeding_date: string;
+  method: "artificial_insemination" | "natural";
+  sire_details: string | null;
+  technician_or_vet: string | null;
+  cost: string;
+  outcome: "pending" | "conceived" | "failed";
+}
+
+export interface PregnancyDto {
+  id: string;
+  animal_id: string;
+  animal_name: string | null;
+  animal_code: string | null;
+  estimated_calving_date: string | null;
+  is_vet_confirmed: boolean;
+  confirmation_date: string | null;
+  confirmed_by_vet: string | null;
+  confirmed_calving_date: string | null;
+  effective_calving_date: string | null;
+  date_source: "vet_confirmed" | "estimated" | "unset";
+  status: "suspected" | "confirmed" | "calved" | "aborted" | "false_alarm";
+  actual_calving_date: string | null;
+  calf_gender: string | null;
+}
+
+export interface VaccinationDto {
+  id: string;
+  animal_id: string;
+  animal_name: string | null;
+  animal_code: string | null;
+  vaccine_name: string;
+  vaccination_date: string;
+  next_due_date: string | null;
+  administered_by: string | null;
+  cost: string;
+}
+
+export interface HealthRecordDto {
+  id: string;
+  animal_id: string;
+  animal_name: string | null;
+  animal_code: string | null;
+  record_date: string;
+  disease_or_condition: string;
+  symptoms: string | null;
+  veterinarian_name: string | null;
+  treatment_details: string | null;
+  medicine_details: string | null;
+  follow_up_date: string | null;
+  medical_cost: string;
+  recovery_status: "ongoing" | "recovered" | "chronic";
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

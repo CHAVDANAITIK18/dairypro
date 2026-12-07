@@ -194,5 +194,33 @@
       "hotel": "Hotel",
       "other": "Other"
     }
+  },
+  "healthBreeding": {
+    "recordBreeding": "Record Breeding / AI",
+    "breedingDate": "Breeding Date",
+    "method": "Method",
+    "ai": "Artificial Insemination (AI)",
+    "natural": "Natural",
+    "sireDetails": "Sire / Straw Details",
+    "vetOrTech": "Vet / Technician",
+    "estimatedDate": "Estimated Calving Date",
+    "vetConfirmedDate": "Vet-Confirmed Date",
+    "confirmByVet": "Confirm by Vet",
+    "recordCalving": "Record Calving",
+    "calfName": "Calf Name",
+    "createCalfProfile": "Auto-create Calf Profile",
+    "vaccineName": "Vaccine Name",
+    "vaccinationDate": "Vaccination Date",
+    "nextDueDate": "Next Due Date",
+    "disease": "Disease / Condition",
+    "symptoms": "Symptoms",
+    "treatment": "Treatment Details",
+    "medicine": "Medicine Details",
+    "cost": "Cost (₹)",
+    "recovery": {
+      "ongoing": "Ongoing",
+      "recovered": "Recovered",
+      "chronic": "Chronic"
+    }
   }
 }

@@ -194,5 +194,33 @@
       "hotel": "होटल",
       "other": "अन्य"
     }
+  },
+  "healthBreeding": {
+    "recordBreeding": "प्रजनन रिकॉर्ड जोड़ें",
+    "breedingDate": "प्रजनन तिथि",
+    "method": "विधि",
+    "ai": "कृत्रिम गर्भाधान (AI)",
+    "natural": "प्राकृतिक",
+    "sireDetails": "सांड / सीमेन विवरण",
+    "vetOrTech": "डॉक्टर / तकनीशियन",
+    "estimatedDate": "अनुमानित ब्यांत तिथि",
+    "vetConfirmedDate": "पशु चिकित्सक द्वारा पुष्ट तिथि",
+    "confirmByVet": "डॉक्टर से पुष्टि करें",
+    "recordCalving": "ब्यांत दर्ज करें",
+    "calfName": "बछड़े / कटड़े का नाम",
+    "createCalfProfile": "नया पशु प्रोफ़ाइल बनाएं",
+    "vaccineName": "टीके का नाम",
+    "vaccinationDate": "टीकाकरण तिथि",
+    "nextDueDate": "अगला टीका तिथि",
+    "disease": "रोग / समस्या",
+    "symptoms": "लक्षण",
+    "treatment": "उपचार विवरण",
+    "medicine": "दवाइयां",
+    "cost": "खर्च (₹)",
+    "recovery": {
+      "ongoing": "उपचार जारी",
+      "recovered": "स्वस्थ",
+      "chronic": "दीर्घकालिक"
+    }
   }
 }

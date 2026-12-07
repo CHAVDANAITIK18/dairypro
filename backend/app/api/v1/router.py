@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1 import animals, auth, farms, health, milk, sales
+from app.api.v1 import animals, auth, breeding, farms, health, health_records, milk, sales
 
 api_router = APIRouter()
 api_router.include_router(health.router)
@@ -9,3 +9,5 @@ api_router.include_router(farms.router)
 api_router.include_router(animals.router)
 api_router.include_router(milk.router)
 api_router.include_router(sales.router)
+api_router.include_router(breeding.router)
+api_router.include_router(health_records.router)
