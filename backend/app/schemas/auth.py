@@ -30,6 +30,9 @@ class RegisterRequest(BaseModel):
     email: EmailStr | None = None
     password: str = Field(min_length=8, max_length=128)
     farm_name: str = Field(default="મારું ડેરી ફાર્મ", min_length=2, max_length=150)
+    village_city: str | None = Field(default=None, max_length=100)
+    district: str | None = Field(default=None, max_length=100)
+    state: str | None = Field(default="Gujarat", max_length=100)
     preferred_language: SupportedLanguage = "gu"
 
     @model_validator(mode="after")
@@ -40,6 +43,31 @@ class RegisterRequest(BaseModel):
         if not self.mobile_number and not self.email:
             raise ValueError("Either mobile_number or email is required")
         return self
+
+
+class OtpLoginPayload(BaseModel):
+    identifier: str = Field(min_length=3, max_length=255)
+    otp_code: str = Field(min_length=6, max_length=6)
+    full_name: str | None = Field(default=None, min_length=2, max_length=120)
+    farm_name: str | None = Field(default=None, min_length=2, max_length=150)
+    village_city: str | None = Field(default=None, max_length=100)
+    district: str | None = Field(default=None, max_length=100)
+    state: str | None = Field(default="Gujarat", max_length=100)
+    preferred_language: SupportedLanguage = "gu"
+
+
+class GoogleAuthPayload(BaseModel):
+    id_token: str = Field(min_length=10)
+    farm_name: str | None = Field(default=None, min_length=2, max_length=150)
+    village_city: str | None = Field(default=None, max_length=100)
+    district: str | None = Field(default=None, max_length=100)
+    preferred_language: SupportedLanguage = "gu"
+
+
+class AuthProvidersOut(BaseModel):
+    google_enabled: bool
+    google_client_id: str | None = None
+    otp_delivery_mode: Literal["dev_console", "gateway"]
 
 
 class LoginRequest(BaseModel):

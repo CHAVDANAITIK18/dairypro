@@ -2,6 +2,7 @@ import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
 
+import httpx
 from fastapi import status
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
@@ -19,12 +20,15 @@ from app.core.security import (
 from app.models.auth import Farm, OtpVerification, User, UserSession
 from app.models.platform import Subscription
 from app.schemas.auth import (
+    AuthProvidersOut,
     AuthTokenResponse,
     FarmCreate,
     FarmOut,
     FarmUpdate,
     ForgotPasswordPayload,
+    GoogleAuthPayload,
     LoginRequest,
+    OtpLoginPayload,
     OtpRequestPayload,
     OtpRequestResponse,
     OtpVerifyPayload,
@@ -103,6 +107,9 @@ def register_user(db: Session, payload: RegisterRequest, lang: SupportedLanguage
     farm = Farm(
         owner_id=user.id,
         name=payload.farm_name.strip(),
+        village_city=payload.village_city.strip() if payload.village_city else None,
+        district=payload.district.strip() if payload.district else None,
+        state=payload.state.strip() if payload.state else "Gujarat",
         is_default=True,
     )
     subscription = Subscription(
@@ -241,6 +248,175 @@ def _consume_otp_record(
 def verify_otp(db: Session, payload: OtpVerifyPayload, lang: SupportedLanguage) -> bool:
     _consume_otp_record(db, payload.identifier, payload.purpose, payload.otp_code, lang, consume=False)
     return True
+
+
+def get_auth_providers() -> AuthProvidersOut:
+    is_dev_adapter = settings.environment in ("development", "test") and not settings.sms_provider
+    client_id = settings.google_oauth_client_id.strip() or None
+    return AuthProvidersOut(
+        google_enabled=bool(client_id),
+        google_client_id=client_id,
+        otp_delivery_mode="dev_console" if is_dev_adapter else "gateway",
+    )
+
+
+def login_or_register_with_otp(
+    db: Session,
+    payload: OtpLoginPayload,
+    lang: SupportedLanguage,
+) -> AuthTokenResponse:
+    record = _consume_otp_record(
+        db,
+        payload.identifier,
+        "login",
+        payload.otp_code,
+        lang,
+        consume=True,
+    )
+    _, mobile, email = _resolve_identifier(payload.identifier)
+    user = db.scalars(
+        select(User).where(User.email == email if email else User.mobile_number == mobile)
+    ).first()
+
+    if not user:
+        display_name = (
+            payload.full_name.strip()
+            if payload.full_name
+            else (mobile or (email.split("@")[0] if email else "Dairy Farmer"))
+        )
+        default_farm = payload.farm_name.strip() if payload.farm_name else "મારું ડેરી ફાર્મ"
+        user = User(
+            full_name=display_name,
+            mobile_number=mobile,
+            email=email,
+            password_hash=hash_password(secrets.token_urlsafe(32)),
+            role="farmer",
+            preferred_language=payload.preferred_language,
+            is_mobile_verified=bool(mobile),
+            is_email_verified=bool(email),
+            last_login_at=datetime.now(UTC),
+        )
+        db.add(user)
+        db.flush()
+        db.add(
+            Farm(
+                owner_id=user.id,
+                name=default_farm,
+                village_city=payload.village_city.strip() if payload.village_city else None,
+                district=payload.district.strip() if payload.district else None,
+                state=payload.state.strip() if payload.state else "Gujarat",
+                is_default=True,
+            )
+        )
+        db.add(
+            Subscription(
+                user_id=user.id,
+                plan_code="free",
+                status="active",
+                max_animals=15,
+                max_farms=1,
+            )
+        )
+    else:
+        if not user.is_active:
+            raise unauthorized_error(lang)
+        if mobile:
+            user.is_mobile_verified = True
+        if email:
+            user.is_email_verified = True
+        user.last_login_at = datetime.now(UTC)
+
+    record.user_id = user.id
+    tokens = _issue_tokens(db, user, device_name="otp_login")
+    db.commit()
+    return tokens
+
+
+def login_or_register_with_google(
+    db: Session,
+    payload: GoogleAuthPayload,
+    lang: SupportedLanguage,
+) -> AuthTokenResponse:
+    expected_aud = settings.google_oauth_client_id.strip()
+    if not expected_aud:
+        raise AppError(
+            status.HTTP_501_NOT_IMPLEMENTED,
+            "GOOGLE_OAUTH_NOT_CONFIGURED",
+            "integration_not_configured",
+            lang,
+            detail_override=(
+                "Google Sign-In requires GOOGLE_OAUTH_CLIENT_ID and VITE_GOOGLE_CLIENT_ID "
+                "to be configured in environment variables."
+            ),
+        )
+
+    try:
+        with httpx.Client(timeout=8.0) as client:
+            resp = client.get(
+                "https://oauth2.googleapis.com/tokeninfo",
+                params={"id_token": payload.id_token},
+            )
+            if resp.status_code != 200:
+                raise unauthorized_error(lang)
+            info = resp.json()
+    except httpx.HTTPError as exc:
+        raise AppError(
+            status.HTTP_502_BAD_GATEWAY,
+            "GOOGLE_AUTH_UPSTREAM_ERROR",
+            "integration_not_configured",
+            lang,
+        ) from exc
+
+    if info.get("aud") != expected_aud or info.get("email_verified") not in (True, "true"):
+        raise unauthorized_error(lang)
+
+    email = str(info.get("email", "")).strip().lower()
+    if not email:
+        raise unauthorized_error(lang)
+
+    user = db.scalars(select(User).where(User.email == email)).first()
+    if not user:
+        full_name = str(info.get("name") or email.split("@")[0]).strip()
+        user = User(
+            full_name=full_name,
+            email=email,
+            password_hash=hash_password(secrets.token_urlsafe(32)),
+            role="farmer",
+            preferred_language=payload.preferred_language,
+            profile_photo_url=info.get("picture"),
+            is_email_verified=True,
+            last_login_at=datetime.now(UTC),
+        )
+        db.add(user)
+        db.flush()
+        db.add(
+            Farm(
+                owner_id=user.id,
+                name=(payload.farm_name or f"{full_name}'s Farm").strip(),
+                village_city=payload.village_city.strip() if payload.village_city else None,
+                district=payload.district.strip() if payload.district else None,
+                state="Gujarat",
+                is_default=True,
+            )
+        )
+        db.add(
+            Subscription(
+                user_id=user.id,
+                plan_code="free",
+                status="active",
+                max_animals=15,
+                max_farms=1,
+            )
+        )
+    else:
+        if not user.is_active:
+            raise unauthorized_error(lang)
+        user.is_email_verified = True
+        user.last_login_at = datetime.now(UTC)
+
+    tokens = _issue_tokens(db, user, device_name="google_oauth")
+    db.commit()
+    return tokens
 
 
 def reset_password_with_otp(

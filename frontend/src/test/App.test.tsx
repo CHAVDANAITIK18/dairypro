@@ -48,7 +48,9 @@ describe("DairyPro UI, Localization & Phase 4 Auth/Animals Routes", () => {
         <AppRoutes />
       </MemoryRouter>,
     );
-    expect(screen.getByLabelText("મોબાઇલ નંબર અથવા ઇમેઇલ")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "મોબાઇલ + OTP" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Google સાથે ચાલુ રાખો" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "પાસવર્ડ" }));
     expect(screen.getByRole("button", { name: "લૉગિન કરો" })).toBeInTheDocument();
   });
 

@@ -59,6 +59,22 @@ export function DashboardScreen() {
           <p className="mt-4 inline-block rounded-xl bg-white/15 px-3.5 py-2 text-xs font-medium text-white">
             {t("dashboard.setupBanner")}
           </p>
+          {!isAuthenticated && (
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                to="/login"
+                className="inline-flex min-h-11 items-center rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-green-800 shadow-xs hover:bg-green-50"
+              >
+                {t("common.signIn")}
+              </Link>
+              <Link
+                to="/register"
+                className="inline-flex min-h-11 items-center rounded-xl border border-white/60 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/10"
+              >
+                {t("common.createAccount")}
+              </Link>
+            </div>
+          )}
         </section>
 
         {/* KPI Cards */}

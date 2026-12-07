@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,6 +26,17 @@ class Settings(BaseSettings):
         "postgresql+psycopg://dairypro:dairypro_dev_password@localhost:5432/dairypro_test"
     )
 
+    @field_validator("database_url", "test_database_url", mode="before")
+    @classmethod
+    def normalize_postgres_scheme(cls, value: str) -> str:
+        """Ensure Render/Heroku postgres:// or postgresql:// URLs use psycopg3."""
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return "postgresql+psycopg://" + value[len("postgres://") :]
+            if value.startswith("postgresql://"):
+                return "postgresql+psycopg://" + value[len("postgresql://") :]
+        return value
+
     jwt_secret_key: str = Field(default="dev-only-insecure-secret-key-change-before-production-32chars")
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
@@ -36,6 +47,7 @@ class Settings(BaseSettings):
     max_upload_size_mb: int = 5
 
     # External integration keys (empty = gracefully disabled/placeholder)
+    google_oauth_client_id: str = ""
     google_maps_api_key: str = ""
     firebase_credentials_json: str = ""
     fcm_project_id: str = ""

@@ -74,7 +74,7 @@
       "monthlyRevenue": "मासिक बिक्री (₹)",
       "netProfit": "शुद्ध लाभ (₹)"
     },
-    "setupBanner": "मॉड्यूल A और B (लॉगिन, फ़ार्म और पशु प्रबंधन) सक्रिय हैं।"
+    "setupBanner": "सभी 12 डेयरी प्रबंधन मॉड्यूल सक्रिय हैं — मोबाइल OTP, गूगल या पासवर्ड से लॉगिन करें।"
   },
   "welcome": {
     "headline": "आपके डेयरी फ़ार्म का संपूर्ण डिजिटल प्रबंधन",
@@ -102,7 +102,14 @@
     "switchToFarm": "यह फ़ार्म चुनें",
     "activeBadge": "सक्रिय",
     "villageCity": "गाँव / शहर",
-    "district": "जिला"
+    "district": "जिला",
+    "otpLoginTab": "मोबाइल + OTP",
+    "passwordLoginTab": "पासवर्ड",
+    "continueWithGoogle": "Google के साथ जारी रखें",
+    "orDivider": "या",
+    "verifyAndContinue": "OTP सत्यापित करें और आगे बढ़ें",
+    "newFarmerOptional": "नए किसान के लिए फ़ार्म विवरण (वैकल्पिक)",
+    "googleNotConfigured": "Google लॉगिन चालू करने के लिए .env / Vercel में GOOGLE_OAUTH_CLIENT_ID और VITE_GOOGLE_CLIENT_ID जोड़ें।"
   },
   "animals": {
     "searchPlaceholder": "नाम, कोड या टैग से खोजें...",

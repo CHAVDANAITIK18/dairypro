@@ -74,7 +74,7 @@
       "monthlyRevenue": "Monthly Sales (₹)",
       "netProfit": "Net Profit (₹)"
     },
-    "setupBanner": "Modules A & B (Authentication, Multi-Farm, and Animal Management) are active."
+    "setupBanner": "All 12 Dairy Management modules are active — sign in via Mobile OTP, Google, or Password."
   },
   "welcome": {
     "headline": "Complete Digital Management for Your Dairy Farm",
@@ -102,7 +102,14 @@
     "switchToFarm": "Select Farm",
     "activeBadge": "Active",
     "villageCity": "Village / City",
-    "district": "District"
+    "district": "District",
+    "otpLoginTab": "Mobile + OTP",
+    "passwordLoginTab": "Password",
+    "continueWithGoogle": "Continue with Google",
+    "orDivider": "OR",
+    "verifyAndContinue": "Verify OTP & Continue",
+    "newFarmerOptional": "New farmer & farm details (optional)",
+    "googleNotConfigured": "To enable Google Sign-In, set GOOGLE_OAUTH_CLIENT_ID on Render/backend and VITE_GOOGLE_CLIENT_ID on Vercel/frontend."
   },
   "animals": {
     "searchPlaceholder": "Search by name, code, or ear tag...",

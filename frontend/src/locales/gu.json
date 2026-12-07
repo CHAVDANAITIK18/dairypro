@@ -74,7 +74,7 @@
       "monthlyRevenue": "માસિક વેચાણ (₹)",
       "netProfit": "ચોખ્ખો નફો (₹)"
     },
-    "setupBanner": "મોડ્યુલ A અને B (લૉગિન, ફાર્મ અને પશુ વ્યવસ્થાપન) સક્રિય છે."
+    "setupBanner": "બધા 12 ડેરી મેનેજમેન્ટ મોડ્યુલ સક્રિય છે — મોબાઇલ OTP, ગૂગલ અથવા પાસવર્ડથી લૉગિન કરો."
   },
   "welcome": {
     "headline": "તમારા ડેરી ફાર્મનું સંપૂર્ણ ડિજિટલ સંચાલન",
@@ -102,7 +102,14 @@
     "switchToFarm": "આ ફાર્મ પસંદ કરો",
     "activeBadge": "સક્રિય",
     "villageCity": "ગામ / શહેર",
-    "district": "જિલ્લો"
+    "district": "જિલ્લો",
+    "otpLoginTab": "મોબાઇલ + OTP",
+    "passwordLoginTab": "પાસવર્ડ",
+    "continueWithGoogle": "Google સાથે ચાલુ રાખો",
+    "orDivider": "અથવા",
+    "verifyAndContinue": "OTP ચકાસો અને આગળ વધો",
+    "newFarmerOptional": "નવા ખેડૂત માટે ફાર્મની વિગતો (વૈકલ્પિક)",
+    "googleNotConfigured": "Google લૉગિન ચાલુ કરવા માટે .env / Vercel માં GOOGLE_OAUTH_CLIENT_ID અને VITE_GOOGLE_CLIENT_ID ઉમેરો."
   },
   "animals": {
     "searchPlaceholder": "નામ, કોડ અથવા કાન ટેગથી શોધો...",

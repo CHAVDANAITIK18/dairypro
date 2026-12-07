@@ -6,10 +6,13 @@ from app.core.deps import get_current_user, get_lang
 from app.core.i18n import SupportedLanguage
 from app.models.auth import User
 from app.schemas.auth import (
+    AuthProvidersOut,
     AuthTokenResponse,
     ForgotPasswordPayload,
+    GoogleAuthPayload,
     LoginRequest,
     LogoutRequest,
+    OtpLoginPayload,
     OtpRequestPayload,
     OtpRequestResponse,
     OtpVerifyPayload,
@@ -75,6 +78,29 @@ def verify_otp(
     lang: SupportedLanguage = Depends(get_lang),
 ) -> dict[str, bool]:
     return {"verified": auth_service.verify_otp(db, payload, lang)}
+
+
+@router.get("/auth/providers", response_model=AuthProvidersOut)
+def get_auth_providers() -> AuthProvidersOut:
+    return auth_service.get_auth_providers()
+
+
+@router.post("/auth/otp/login", response_model=AuthTokenResponse)
+def otp_login(
+    payload: OtpLoginPayload,
+    db: Session = Depends(get_db),
+    lang: SupportedLanguage = Depends(get_lang),
+) -> AuthTokenResponse:
+    return auth_service.login_or_register_with_otp(db, payload, lang)
+
+
+@router.post("/auth/google", response_model=AuthTokenResponse)
+def google_login(
+    payload: GoogleAuthPayload,
+    db: Session = Depends(get_db),
+    lang: SupportedLanguage = Depends(get_lang),
+) -> AuthTokenResponse:
+    return auth_service.login_or_register_with_google(db, payload, lang)
 
 
 @router.post("/auth/forgot-password")

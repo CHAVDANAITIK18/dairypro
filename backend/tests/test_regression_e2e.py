@@ -187,3 +187,45 @@ def test_otp_reset_refresh_rotation_logout_image_upload_and_fifo_payments(
     paid_sum = sum((Decimal(s["paid_amount"]) for s in sales), Decimal("0.00"))
     assert paid_sum == Decimal("450.00")
     _ = access_1
+
+
+def test_mobile_otp_passwordless_login_onboarding_and_google_stub(
+    pg_client: TestClient,
+) -> None:
+    providers = pg_client.get("/api/v1/auth/providers")
+    assert providers.status_code == 200
+    assert providers.json()["google_enabled"] is False
+    assert providers.json()["otp_delivery_mode"] == "dev_console"
+
+    # 1. Request login OTP for brand new farmer mobile number
+    otp_req = pg_client.post(
+        "/api/v1/auth/otp/request",
+        json={"identifier": "9825555111", "purpose": "login"},
+    )
+    assert otp_req.status_code == 200
+    dev_otp = otp_req.json()["dev_otp"]
+    assert dev_otp is not None
+
+    # 2. Verify OTP + onboard new farmer & farm details in one step
+    otp_login = pg_client.post(
+        "/api/v1/auth/otp/login",
+        json={
+            "identifier": "9825555111",
+            "otp_code": dev_otp,
+            "full_name": "Naitik Farmer",
+            "farm_name": "Somnath Dairy",
+            "village_city": "Veraval",
+            "district": "Gir Somnath",
+            "preferred_language": "gu",
+        },
+    )
+    assert otp_login.status_code == 200
+    body = otp_login.json()
+    assert body["user"]["full_name"] == "Naitik Farmer"
+    assert body["user"]["is_mobile_verified"] is True
+    assert body["farms"][0]["name"] == "Somnath Dairy"
+    assert body["farms"][0]["district"] == "Gir Somnath"
+
+    # 3. Google OAuth returns 501 when GOOGLE_OAUTH_CLIENT_ID is unconfigured
+    g_resp = pg_client.post("/api/v1/auth/google", json={"id_token": "dummy-google-token-123"})
+    assert g_resp.status_code == 501
