@@ -7,6 +7,7 @@ from fastapi import status
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
+from app.adapters.sms_adapter import SmsDeliveryError, send_otp_sms
 from app.core.config import settings
 from app.core.exceptions import AppError, unauthorized_error
 from app.core.i18n import SupportedLanguage
@@ -188,6 +189,36 @@ def request_otp(db: Session, payload: OtpRequestPayload, lang: SupportedLanguage
     ).first()
 
     code = generate_otp_code()
+    provider_name = settings.sms_provider.strip().lower()
+    is_dev_adapter = settings.environment in ("development", "test") and not provider_name
+
+    if provider_name:
+        if not mobile:
+            raise AppError(
+                status.HTTP_400_BAD_REQUEST,
+                "SMS_REQUIRES_MOBILE",
+                "invalid_credentials",
+                lang,
+                detail_override="Enter a valid mobile number to receive an SMS OTP.",
+            )
+        try:
+            send_otp_sms(mobile, code)
+        except SmsDeliveryError as exc:
+            raise AppError(
+                status.HTTP_502_BAD_GATEWAY,
+                "SMS_DELIVERY_FAILED",
+                "sms_delivery_failed",
+                lang,
+                detail_override=str(exc),
+            ) from exc
+    elif not is_dev_adapter:
+        raise AppError(
+            status.HTTP_501_NOT_IMPLEMENTED,
+            "SMS_NOT_CONFIGURED",
+            "sms_not_configured",
+            lang,
+        )
+
     record = OtpVerification(
         user_id=user.id if user else None,
         identifier=canonical,
@@ -198,7 +229,6 @@ def request_otp(db: Session, payload: OtpRequestPayload, lang: SupportedLanguage
     db.add(record)
     db.commit()
 
-    is_dev_adapter = settings.environment in ("development", "test") and not settings.sms_provider
     return OtpRequestResponse(
         sent=True,
         expires_in_seconds=600,
@@ -251,12 +281,15 @@ def verify_otp(db: Session, payload: OtpVerifyPayload, lang: SupportedLanguage) 
 
 
 def get_auth_providers() -> AuthProvidersOut:
-    is_dev_adapter = settings.environment in ("development", "test") and not settings.sms_provider
+    provider_name = settings.sms_provider.strip().lower()
+    is_dev_adapter = settings.environment in ("development", "test") and not provider_name
     client_id = settings.google_oauth_client_id.strip() or None
     return AuthProvidersOut(
         google_enabled=bool(client_id),
         google_client_id=client_id,
         otp_delivery_mode="dev_console" if is_dev_adapter else "gateway",
+        sms_enabled=bool(provider_name or is_dev_adapter),
+        sms_provider=provider_name or None,
     )
 
 

@@ -109,7 +109,8 @@
     "orDivider": "या",
     "verifyAndContinue": "OTP सत्यापित करें और आगे बढ़ें",
     "newFarmerOptional": "नए किसान के लिए फ़ार्म विवरण (वैकल्पिक)",
-    "googleNotConfigured": "Google लॉगिन चालू करने के लिए .env / Vercel में GOOGLE_OAUTH_CLIENT_ID और VITE_GOOGLE_CLIENT_ID जोड़ें।"
+    "googleNotConfigured": "Google लॉगिन चालू करने के लिए Render में GOOGLE_OAUTH_CLIENT_ID जोड़ें।",
+    "changeMobile": "नंबर बदलें / OTP दोबारा भेजें"
   },
   "animals": {
     "searchPlaceholder": "नाम, कोड या टैग से खोजें...",

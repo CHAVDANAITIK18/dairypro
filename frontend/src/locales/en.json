@@ -109,7 +109,8 @@
     "orDivider": "OR",
     "verifyAndContinue": "Verify OTP & Continue",
     "newFarmerOptional": "New farmer & farm details (optional)",
-    "googleNotConfigured": "To enable Google Sign-In, set GOOGLE_OAUTH_CLIENT_ID on Render/backend and VITE_GOOGLE_CLIENT_ID on Vercel/frontend."
+    "googleNotConfigured": "To enable Google Sign-In, set GOOGLE_OAUTH_CLIENT_ID in Render Environment.",
+    "changeMobile": "Change number / Resend OTP"
   },
   "animals": {
     "searchPlaceholder": "Search by name, code, or ear tag...",

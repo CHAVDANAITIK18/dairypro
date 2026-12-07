@@ -29,6 +29,25 @@ API_MESSAGES: dict[str, dict[SupportedLanguage, str]] = {
         "hi": "यह बाहरी सेवा अभी कॉन्फ़िगर नहीं की गई है",
         "en": "External integration credentials are not configured",
     },
+    "sms_not_configured": {
+        "gu": (
+            "રીઅલ SMS OTP માટે Render માં SMS_PROVIDER અને SMS_API_KEY સેટ કરો,"
+            " અથવા Google / પાસવર્ડથી લૉગિન કરો."
+        ),
+        "hi": (
+            "असली SMS OTP के लिए Render में SMS_PROVIDER और SMS_API_KEY सेट करें,"
+            " या Google / पासवर्ड से लॉगिन करें।"
+        ),
+        "en": (
+            "Configure SMS_PROVIDER and SMS_API_KEY on Render for real SMS OTP,"
+            " or sign in with Google or Password."
+        ),
+    },
+    "sms_delivery_failed": {
+        "gu": "આ મોબાઇલ નંબર પર SMS OTP મોકલી શકાયો નથી",
+        "hi": "इस मोबाइल नंबर पर SMS OTP भेजा नहीं जा सका",
+        "en": "Could not send SMS OTP to this mobile number",
+    },
     "account_exists": {
         "gu": "આ મોબાઇલ નંબર અથવા ઇમેઇલ પહેલેથી નોંધાયેલ છે",
         "hi": "यह मोबाइल नंबर या ईमेल पहले से पंजीकृत है",

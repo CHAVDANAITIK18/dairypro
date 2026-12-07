@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { KeyRound, Smartphone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -9,6 +9,14 @@ import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { useAuth } from "../context/AuthContext";
 import type { SupportedLanguage } from "../i18n";
 
+interface AuthProvidersDto {
+  google_enabled: boolean;
+  google_client_id: string | null;
+  otp_delivery_mode: "dev_console" | "gateway";
+  sms_enabled?: boolean;
+  sms_provider?: string | null;
+}
+
 declare global {
   interface Window {
     google?: {
@@ -18,6 +26,17 @@ declare global {
             client_id: string;
             callback: (resp: { credential?: string }) => void;
           }) => void;
+          renderButton: (
+            parent: HTMLElement,
+            options: {
+              type?: "standard" | "icon";
+              theme?: "outline" | "filled_blue" | "filled_black";
+              size?: "large" | "medium" | "small";
+              text?: "signin_with" | "signup_with" | "continue_with" | "signin";
+              shape?: "rectangular" | "pill" | "circle" | "square";
+              width?: number;
+            },
+          ) => void;
           prompt: () => void;
         };
       };
@@ -50,17 +69,23 @@ function AuthLayout({
   );
 }
 
-function GoogleContinueSection() {
+function GoogleContinueSection({ clientId }: { clientId?: string | null }) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { applyAuthResponse } = useAuth();
   const [googleClientId, setGoogleClientId] = useState<string | null>(
-    import.meta.env.VITE_GOOGLE_CLIENT_ID || null,
+    clientId ?? (import.meta.env.VITE_GOOGLE_CLIENT_ID || null),
   );
+  const [gsiReady, setGsiReady] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const buttonRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    void apiFetch<{ google_enabled: boolean; google_client_id: string | null }>("/auth/providers")
+    if (clientId) {
+      setGoogleClientId(clientId);
+      return;
+    }
+    void apiFetch<AuthProvidersDto>("/auth/providers")
       .then((res) => {
         if (res.google_enabled && res.google_client_id) {
           setGoogleClientId(res.google_client_id);
@@ -69,26 +94,22 @@ function GoogleContinueSection() {
       .catch(() => {
         // Keep env fallback if API unreachable in static/unit render
       });
-  }, []);
+  }, [clientId]);
 
-  function handleGoogleClick() {
-    setNotice(null);
-    if (!googleClientId) {
-      setNotice(t("auth.googleNotConfigured"));
-      return;
-    }
+  useEffect(() => {
+    if (!googleClientId || !buttonRef.current) return;
 
-    const triggerPrompt = () => {
+    const mountGoogleButton = () => {
       const gid = window.google?.accounts?.id;
-      if (!gid) {
-        setNotice(t("auth.googleNotConfigured"));
-        return;
-      }
+      const container = buttonRef.current;
+      if (!gid || !container) return;
+
       const lang = (i18n.language || "gu").split("-")[0] as SupportedLanguage;
       gid.initialize({
         client_id: googleClientId,
         callback: (resp) => {
           if (!resp.credential) return;
+          setNotice(null);
           void apiFetch<AuthResponseDto>("/auth/google", {
             method: "POST",
             body: JSON.stringify({
@@ -105,11 +126,26 @@ function GoogleContinueSection() {
             });
         },
       });
-      gid.prompt();
+      container.innerHTML = "";
+      gid.renderButton(container, {
+        type: "standard",
+        theme: "outline",
+        size: "large",
+        text: "continue_with",
+        shape: "pill",
+        width: 320,
+      });
+      setGsiReady(true);
     };
 
     if (window.google?.accounts?.id) {
-      triggerPrompt();
+      mountGoogleButton();
+      return;
+    }
+
+    const existing = document.querySelector<HTMLScriptElement>('script[src="https://accounts.google.com/gsi/client"]');
+    if (existing) {
+      existing.addEventListener("load", mountGoogleButton, { once: true });
       return;
     }
 
@@ -117,8 +153,22 @@ function GoogleContinueSection() {
     script.src = "https://accounts.google.com/gsi/client";
     script.async = true;
     script.defer = true;
-    script.onload = triggerPrompt;
+    script.onload = mountGoogleButton;
     document.head.appendChild(script);
+  }, [applyAuthResponse, googleClientId, i18n.language, navigate, t]);
+
+  function handleFallbackGoogleClick() {
+    setNotice(null);
+    if (!googleClientId) {
+      setNotice(t("auth.googleNotConfigured"));
+      return;
+    }
+    const gid = window.google?.accounts?.id;
+    if (gid) {
+      gid.prompt();
+    } else {
+      setNotice(t("common.loading"));
+    }
   }
 
   return (
@@ -130,31 +180,37 @@ function GoogleContinueSection() {
         </span>
       </div>
 
-      <button
-        type="button"
-        onClick={handleGoogleClick}
-        className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50"
-      >
-        <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            fill="#4285F4"
-            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-          />
-          <path
-            fill="#34A853"
-            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
-          />
-          <path
-            fill="#FBBC05"
-            d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
-          />
-          <path
-            fill="#EA4335"
-            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
-          />
-        </svg>
-        <span>{t("auth.continueWithGoogle")}</span>
-      </button>
+      {googleClientId && (
+        <div ref={buttonRef} className={gsiReady ? "flex min-h-11 justify-center" : "hidden"} />
+      )}
+
+      {(!googleClientId || !gsiReady) && (
+        <button
+          type="button"
+          onClick={handleFallbackGoogleClick}
+          className="flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50"
+        >
+          <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#4285F4"
+              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+            />
+          </svg>
+          <span>{t("auth.continueWithGoogle")}</span>
+        </button>
+      )}
 
       {notice && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-900">
@@ -372,6 +428,18 @@ export function LoginScreen() {
               className="min-h-12 w-full rounded-xl bg-green-700 px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-green-800 disabled:opacity-60"
             >
               {loading ? t("common.loading") : t("auth.verifyAndContinue")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOtpSent(false);
+                setOtpCode("");
+                setDevOtp(null);
+                setError(null);
+              }}
+              className="w-full py-1 text-center text-xs font-semibold text-green-700 hover:underline"
+            >
+              {t("auth.changeMobile")}
             </button>
           </form>
         )

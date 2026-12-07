@@ -68,6 +68,8 @@ class AuthProvidersOut(BaseModel):
     google_enabled: bool
     google_client_id: str | None = None
     otp_delivery_mode: Literal["dev_console", "gateway"]
+    sms_enabled: bool = True
+    sms_provider: str | None = None
 
 
 class LoginRequest(BaseModel):

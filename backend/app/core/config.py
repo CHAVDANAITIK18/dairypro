@@ -53,6 +53,10 @@ class Settings(BaseSettings):
     fcm_project_id: str = ""
     sms_provider: str = ""
     sms_api_key: str = ""
+    sms_account_sid: str = ""
+    sms_sender_id: str = ""
+    sms_template_id: str = ""
+    sms_webhook_url: str = ""
     payment_gateway: str = ""
 
     @property
