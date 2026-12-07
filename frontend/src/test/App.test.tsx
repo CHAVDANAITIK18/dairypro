@@ -114,4 +114,18 @@ describe("DairyPro UI, Localization & Phase 4 Auth/Animals Routes", () => {
     );
     expect(screen.getByRole("heading", { name: "સબ્સ્ક્રિપ્શન પ્લાન" })).toBeInTheDocument();
   });
+
+  it("renders all 26 application screens without crashing or placeholder fallback", () => {
+    for (const scr of ALL_SCREENS) {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[scr.path]}>
+          <AppRoutes />
+        </MemoryRouter>,
+      );
+      expect(
+        screen.queryByText("આ મોડ્યુલ આગામી તબક્કામાં સક્રિય થશે"),
+      ).not.toBeInTheDocument();
+      unmount();
+    }
+  });
 });

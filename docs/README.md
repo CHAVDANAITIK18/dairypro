@@ -15,6 +15,8 @@
 | 03 | [03_database_schema_and_er_diagram.md](./03_database_schema_and_er_diagram.md) | Mermaid ER diagram and normalized PostgreSQL 17 schema for all 17 core tables + auth/session support tables, constraints, indexes, and cross-farm isolation |
 | 04 | [04_project_structure_and_api_spec.md](./04_project_structure_and_api_spec.md) | Complete repository folder layout and RESTful `/api/v1` endpoint specification across all modules |
 | 05 | [05_dependencies_credentials_roadmap_risks.md](./05_dependencies_credentials_roadmap_risks.md) | Package dependencies, external API credentials & `.env` blueprint, 12-phase development roadmap with QA gates, and technical risk register |
+| 06 | [06_testing_guide.md](./06_testing_guide.md) | Complete unit, live PostgreSQL 17 integration, and frontend test documentation |
+| API | [openapi.json](./openapi.json) | Exported OpenAPI 3.1 specification from FastAPI |
 
 ---
 

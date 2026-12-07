@@ -69,17 +69,17 @@ def get_subscription_status(db: Session, user: User) -> dict[str, object]:
     farm_ids = list(
         db.scalars(select(Farm.id).where(Farm.owner_id == user.id, Farm.is_archived.is_(False))).all()
     )
-    animals_used = (
-        db.scalar(
-            select(func.count(Animal.id)).where(
-                Animal.farm_id.in_(farm_ids) if farm_ids else False,
-                Animal.is_archived.is_(False),
+    animals_used = 0
+    if farm_ids:
+        animals_used = (
+            db.scalar(
+                select(func.count(Animal.id)).where(
+                    Animal.farm_id.in_(farm_ids),
+                    Animal.is_archived.is_(False),
+                )
             )
+            or 0
         )
-        or 0
-        if farm_ids
-        else 0
-    )
 
     return {
         "plan_code": plan_code,
