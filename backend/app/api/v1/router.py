@@ -9,6 +9,7 @@ from app.api.v1 import (
     farms,
     health,
     health_records,
+    id_card,
     milk,
     sales,
 )
@@ -18,6 +19,7 @@ api_router.include_router(health.router)
 api_router.include_router(auth.router)
 api_router.include_router(farms.router)
 api_router.include_router(animals.router)
+api_router.include_router(id_card.router)
 api_router.include_router(milk.router)
 api_router.include_router(sales.router)
 api_router.include_router(breeding.router)

@@ -13,6 +13,7 @@ import {
   RegisterScreen,
 } from "./screens/AuthScreens";
 import { DashboardScreen } from "./screens/DashboardScreen";
+import { DigitalIdCardScreen, PublicIdCardScreen } from "./screens/DigitalIdCardScreen";
 import {
   FeedExpensesScreen,
   IncomeProfitScreen,
@@ -43,6 +44,7 @@ const IMPLEMENTED_PATHS = new Set([
   "/animals",
   "/animals/new",
   "/animals/sample",
+  "/animals/sample/id-card",
   "/milk-production",
   "/milk-sales",
   "/customers",
@@ -92,8 +94,9 @@ export function AppRoutes() {
         ))}
         <Route
           path="/animals/:id/id-card"
-          element={<ModuleScaffoldScreen titleKey="screens.digitalIdCard" />}
+          element={<DigitalIdCardScreen />}
         />
+        <Route path="/card/:qrToken" element={<PublicIdCardScreen />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

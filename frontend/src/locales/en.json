@@ -260,5 +260,17 @@
       "transportation": "Transportation",
       "other": "Other"
     }
+  },
+  "idCard": {
+    "printCard": "Print Card",
+    "rotateQr": "Rotate QR Code",
+    "publicVerified": "Public Verified Card (Private Contact Redacted)",
+    "ownerFullAccess": "Owner Full Access",
+    "ownerLabel": "Owner",
+    "milkSummary": "Milk Production Summary",
+    "healthSummary": "Health & Vaccination Summary",
+    "fullHistory": "Complete Animal History",
+    "scanLookupPlaceholder": "Paste QR token...",
+    "openPublicCard": "Open QR Card"
   }
 }

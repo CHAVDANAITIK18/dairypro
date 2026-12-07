@@ -260,5 +260,17 @@
       "transportation": "પરિવહન",
       "other": "અન્ય"
     }
+  },
+  "idCard": {
+    "printCard": "કાર્ડ પ્રિન્ટ કરો",
+    "rotateQr": "નવો QR કોડ બનાવો",
+    "publicVerified": "જાહેર ચકાસાયેલ ઓળખ (ખાનગી વિગત સુરક્ષિત)",
+    "ownerFullAccess": "માલિકની સંપૂર્ણ વિગત",
+    "ownerLabel": "માલિક",
+    "milkSummary": "દૂધ ઉત્પાદન સારાંશ",
+    "healthSummary": "આરોગ્ય અને રસીકરણ સારાંશ",
+    "fullHistory": "સંપૂર્ણ પશુ ઇતિહાસ",
+    "scanLookupPlaceholder": "QR ટોકન દાખલ કરો...",
+    "openPublicCard": "QR કાર્ડ ખોલો"
   }
 }

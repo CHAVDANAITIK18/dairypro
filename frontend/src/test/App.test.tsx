@@ -87,4 +87,13 @@ describe("DairyPro UI, Localization & Phase 4 Auth/Animals Routes", () => {
     );
     expect(screen.getByRole("heading", { name: "આવક અને નફો" })).toBeInTheDocument();
   });
+
+  it("renders digital animal ID card route in Gujarati", () => {
+    render(
+      <MemoryRouter initialEntries={["/animals/sample/id-card"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "ડિજિટલ પશુ ઓળખ કાર્ડ" })).toBeInTheDocument();
+  });
 });

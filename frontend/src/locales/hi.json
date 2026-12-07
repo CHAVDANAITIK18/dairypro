@@ -260,5 +260,17 @@
       "transportation": "परिवहन",
       "other": "अन्य"
     }
+  },
+  "idCard": {
+    "printCard": "कार्ड प्रिंट करें",
+    "rotateQr": "नया QR कोड बनाएं",
+    "publicVerified": "सार्वजनिक सत्यापित पहचान (निजी जानकारी सुरक्षित)",
+    "ownerFullAccess": "मालिक का पूर्ण विवरण",
+    "ownerLabel": "मालिक",
+    "milkSummary": "दूध उत्पादन सारांश",
+    "healthSummary": "स्वास्थ्य और टीकाकरण सारांश",
+    "fullHistory": "संपूर्ण पशु इतिहास",
+    "scanLookupPlaceholder": "QR टोकन दर्ज करें...",
+    "openPublicCard": "QR कार्ड खोलें"
   }
 }

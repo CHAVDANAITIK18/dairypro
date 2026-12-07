@@ -262,6 +262,50 @@ export interface AnimalPerformanceDto {
   cost_per_litre: string | null;
 }
 
+export interface DigitalIdCardDto {
+  access_level: "public" | "owner";
+  animal_id: string;
+  animal_code: string;
+  ear_tag_number: string | null;
+  qr_token: string;
+  qr_url: string;
+  qr_svg: string;
+  name: string;
+  animal_type: string;
+  breed: string | null;
+  date_of_birth: string | null;
+  gender: string;
+  weight_kg: string | null;
+  status: string;
+  photo_url: string | null;
+  farm_name: string;
+  farm_location: string | null;
+  owner_name: string;
+  owner_mobile: string | null;
+  owner_email: string | null;
+  purchase_price: string | null;
+  health_summary: {
+    total_vaccinations: number;
+    latest_vaccine_name: string | null;
+    next_vaccination_due: string | null;
+    total_health_records: number;
+    ongoing_conditions: number;
+  };
+  milk_summary: {
+    total_litres: string;
+    last_30_days_litres: string;
+    total_records: number;
+    last_recorded_date: string | null;
+  };
+  history: {
+    category: string;
+    event_date: string;
+    title: string;
+    details: string | null;
+    amount: string | null;
+  }[];
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

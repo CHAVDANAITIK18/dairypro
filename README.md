@@ -58,4 +58,5 @@ npm run dev
 - **Phase 5:** Milk Production (Morning/Evening, Reports & Charts), Customers, Milk Sales (`qty × rate`) & Payments Reconciliation — **Complete & Live PostgreSQL 17 Verified (`15/15` backend tests + `5/5` frontend tests)**
 - **Phase 6:** Health, Vaccination, Pregnancy (Estimated vs. Vet-Confirmed) & Breeding + Calving Management — **Complete & Live PostgreSQL 17 Verified (`17/17` backend tests + `6/6` frontend tests)**
 - **Phase 7:** Feed & Other Expenses, Expense Summaries & Income/Profit Dashboard (Zero Double-Counting) — **Complete & Live PostgreSQL 17 Verified (`19/19` backend tests + `7/7` frontend tests)**
-- **Phase 8 (Next):** Digital Animal Identity Card & QR Code Integration
+- **Phase 8:** Digital Animal Identity Card, QR Generation/Rotation, Public Privacy-Safe Scan & Printable Card — **Complete & Live PostgreSQL 17 Verified (`21/21` backend tests + `8/8` frontend tests)**
+- **Phase 9 (Next):** Nearby Veterinary Services & Notifications / Reminders
