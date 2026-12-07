@@ -60,4 +60,13 @@ describe("DairyPro UI, Localization & Phase 4 Auth/Animals Routes", () => {
     );
     expect(screen.getByText("આ સુવિધા વાપરવા માટે કૃપા કરીને લૉગિન કરો.")).toBeInTheDocument();
   });
+
+  it("renders milk production and sales routes cleanly in Gujarati", () => {
+    render(
+      <MemoryRouter initialEntries={["/milk-production"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "દૂધ ઉત્પાદન" })).toBeInTheDocument();
+  });
 });

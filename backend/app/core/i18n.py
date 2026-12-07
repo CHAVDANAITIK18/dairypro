@@ -74,6 +74,21 @@ API_MESSAGES: dict[str, dict[SupportedLanguage, str]] = {
         "hi": "केवल मान्य JPG, PNG या WEBP फ़ोटो (अधिकतम 5 MB) अपलोड करें",
         "en": "Please upload a valid JPG, PNG, or WEBP image (max 5 MB)",
     },
+    "duplicate_milk_session": {
+        "gu": "આ પશુ માટે આ તારીખ અને સેશનની દૂધની નોંધ પહેલેથી છે; કૃપા કરીને તેમાં ફેરફાર કરો",
+        "hi": "इस पशु के लिए इस तारीख और सत्र की दूध प्रविष्टि पहले से मौजूद है; कृपया उसे संपादित करें",
+        "en": "Milk record for this animal, date, and session already exists; please edit it instead",
+    },
+    "invalid_payment_allocation": {
+        "gu": "ચુકવણીની રકમ બાકી બિલ કરતા વધારે હોઈ શકે નહીં",
+        "hi": "भुगतान राशि बकाया बिल से अधिक नहीं हो सकती",
+        "en": "Payment amount cannot exceed the remaining balance on this sale",
+    },
+    "customer_mismatch": {
+        "gu": "પસંદ કરેલ વેચાણ આ ગ્રાહકનું નથી",
+        "hi": "चयनित बिक्री इस ग्राहक की नहीं है",
+        "en": "Selected milk sale does not belong to this customer",
+    },
 }
 
 

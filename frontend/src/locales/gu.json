@@ -140,5 +140,59 @@
       "sold": "વેચાયેલ",
       "deceased": "મૃત્યુ"
     }
+  },
+  "milk": {
+    "recordMilk": "દૂધ નોંધો",
+    "selectAnimal": "પશુ પસંદ કરો",
+    "date": "તારીખ",
+    "session": "સેશન",
+    "morning": "સવાર",
+    "evening": "સાંજ",
+    "daily": "દૈનિક",
+    "quantity": "દૂધ (લિટર)",
+    "fat": "ફેટ %",
+    "snf": "SNF %",
+    "editReason": "ફેરફારનું કારણ",
+    "totalLitres": "કુલ દૂધ (લિટર)",
+    "thisMonth": "આ મહિનો",
+    "dailyTrend": "દૈનિક ઉત્પાદન ચાર્ટ",
+    "animalBreakdown": "પશુ મુજબ દૂધ"
+  },
+  "sales": {
+    "addCustomer": "નવો ગ્રાહક ઉમેરો",
+    "customerName": "ગ્રાહકનું નામ",
+    "phone": "ફોન નંબર",
+    "customerType": "ગ્રાહક પ્રકાર",
+    "defaultRate": "ડિફોલ્ટ ભાવ (₹/લિટર)",
+    "recordSale": "દૂધ વેચાણ નોંધો",
+    "selectCustomer": "ગ્રાહક પસંદ કરો",
+    "ratePerLitre": "ભાવ (₹/લિટર)",
+    "totalAmount": "કુલ રકમ",
+    "paidAmount": "ચૂકવેલ રકમ",
+    "outstanding": "બાકી રકમ",
+    "totalBilled": "કુલ બિલ",
+    "totalCollected": "કુલ વસૂલાત",
+    "recordPayment": "ચુકવણી નોંધો",
+    "amount": "રકમ (₹)",
+    "method": "ચુકવણી પદ્ધતિ",
+    "linkedSale": "બિલ પસંદ કરો (વૈકલ્પિક)",
+    "statuses": {
+      "pending": "બાકી",
+      "partial": "અંશતઃ",
+      "paid": "ચૂકતે"
+    },
+    "methods": {
+      "cash": "રોકડ",
+      "upi": "UPI",
+      "bank_transfer": "બેંક ટ્રાન્સફર",
+      "other": "અન્ય"
+    },
+    "customerTypes": {
+      "household": "ઘરગથ્થુ",
+      "dairy_society": "ડેરી મંડળી",
+      "shop": "દુકાન",
+      "hotel": "હોટલ",
+      "other": "અન્ય"
+    }
   }
 }

@@ -140,5 +140,59 @@
       "sold": "बेचा गया",
       "deceased": "मृत"
     }
+  },
+  "milk": {
+    "recordMilk": "दूध दर्ज करें",
+    "selectAnimal": "पशु चुनें",
+    "date": "तारीख",
+    "session": "सत्र",
+    "morning": "सुबह",
+    "evening": "शाम",
+    "daily": "दैनिक",
+    "quantity": "दूध (लीटर)",
+    "fat": "फैट %",
+    "snf": "SNF %",
+    "editReason": "संपादन का कारण",
+    "totalLitres": "कुल दूध (लीटर)",
+    "thisMonth": "इस माह",
+    "dailyTrend": "दैनिक उत्पादन चार्ट",
+    "animalBreakdown": "पशु के अनुसार दूध"
+  },
+  "sales": {
+    "addCustomer": "नया ग्राहक जोड़ें",
+    "customerName": "ग्राहक का नाम",
+    "phone": "फ़ोन नंबर",
+    "customerType": "ग्राहक प्रकार",
+    "defaultRate": "डिफ़ॉल्ट दर (₹/लीटर)",
+    "recordSale": "दूध बिक्री दर्ज करें",
+    "selectCustomer": "ग्राहक चुनें",
+    "ratePerLitre": "दर (₹/लीटर)",
+    "totalAmount": "कुल राशि",
+    "paidAmount": "प्राप्त राशि",
+    "outstanding": "बकाया राशि",
+    "totalBilled": "कुल बिल",
+    "totalCollected": "कुल वसूली",
+    "recordPayment": "भुगतान दर्ज करें",
+    "amount": "राशि (₹)",
+    "method": "भुगतान माध्यम",
+    "linkedSale": "बिल चुनें (वैकल्पिक)",
+    "statuses": {
+      "pending": "बकाया",
+      "partial": "आंशिक",
+      "paid": "पूर्ण"
+    },
+    "methods": {
+      "cash": "नकद",
+      "upi": "UPI",
+      "bank_transfer": "बैंक ट्रांसफर",
+      "other": "अन्य"
+    },
+    "customerTypes": {
+      "household": "घरेलू",
+      "dairy_society": "डेयरी समिति",
+      "shop": "दुकान",
+      "hotel": "होटल",
+      "other": "अन्य"
+    }
   }
 }

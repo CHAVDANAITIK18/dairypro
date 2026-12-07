@@ -69,6 +69,77 @@ export interface PaginatedAnimalsDto {
   offset: number;
 }
 
+export interface MilkProductionDto {
+  id: string;
+  farm_id: string;
+  animal_id: string;
+  animal_name: string | null;
+  animal_code: string | null;
+  recorded_date: string;
+  session: "morning" | "evening";
+  quantity_litres: string;
+  fat_percentage: string | null;
+  snf_percentage: string | null;
+  notes: string | null;
+  edited_reason: string | null;
+}
+
+export interface MilkReportsDto {
+  total_litres: string;
+  daily: { date: string; morning_litres: string; evening_litres: string; total_litres: string }[];
+  monthly: { month: string; morning_litres: string; evening_litres: string; total_litres: string }[];
+  by_animal: { animal_id: string; animal_code: string; animal_name: string; total_litres: string }[];
+  month_comparison: {
+    current_period_litres: string;
+    previous_period_litres: string;
+    delta_litres: string;
+    delta_percent: string | null;
+  };
+}
+
+export interface CustomerDto {
+  id: string;
+  name: string;
+  phone: string | null;
+  address: string | null;
+  customer_type: "household" | "dairy_society" | "shop" | "hotel" | "other";
+  default_rate_per_litre: string | null;
+  total_billed: string;
+  total_paid: string;
+  outstanding_balance: string;
+}
+
+export interface MilkSaleDto {
+  id: string;
+  customer_id: string;
+  customer_name: string | null;
+  sale_date: string;
+  session: "morning" | "evening" | "daily";
+  quantity_litres: string;
+  rate_per_litre: string;
+  total_amount: string;
+  paid_amount: string;
+  payment_status: "pending" | "partial" | "paid";
+}
+
+export interface PaymentDto {
+  id: string;
+  customer_id: string;
+  customer_name: string | null;
+  milk_sale_id: string | null;
+  payment_date: string;
+  amount: string;
+  payment_method: "cash" | "upi" | "bank_transfer" | "other";
+  reference_number: string | null;
+}
+
+export interface SalesReportsDto {
+  total_litres: string;
+  total_billed: string;
+  total_collected: string;
+  total_outstanding: string;
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

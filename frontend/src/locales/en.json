@@ -140,5 +140,59 @@
       "sold": "Sold",
       "deceased": "Deceased"
     }
+  },
+  "milk": {
+    "recordMilk": "Record Milk",
+    "selectAnimal": "Select Animal",
+    "date": "Date",
+    "session": "Session",
+    "morning": "Morning",
+    "evening": "Evening",
+    "daily": "Daily",
+    "quantity": "Milk (Litres)",
+    "fat": "Fat %",
+    "snf": "SNF %",
+    "editReason": "Edit Reason",
+    "totalLitres": "Total Milk (L)",
+    "thisMonth": "This Month",
+    "dailyTrend": "Daily Production Chart",
+    "animalBreakdown": "Animal-wise Production"
+  },
+  "sales": {
+    "addCustomer": "Add Customer",
+    "customerName": "Customer Name",
+    "phone": "Phone Number",
+    "customerType": "Customer Type",
+    "defaultRate": "Default Rate (₹/L)",
+    "recordSale": "Record Milk Sale",
+    "selectCustomer": "Select Customer",
+    "ratePerLitre": "Rate (₹/L)",
+    "totalAmount": "Total Amount",
+    "paidAmount": "Paid Amount",
+    "outstanding": "Outstanding Due",
+    "totalBilled": "Total Billed",
+    "totalCollected": "Total Collected",
+    "recordPayment": "Record Payment",
+    "amount": "Amount (₹)",
+    "method": "Payment Method",
+    "linkedSale": "Link Specific Sale (Optional)",
+    "statuses": {
+      "pending": "Pending",
+      "partial": "Partial",
+      "paid": "Paid"
+    },
+    "methods": {
+      "cash": "Cash",
+      "upi": "UPI",
+      "bank_transfer": "Bank Transfer",
+      "other": "Other"
+    },
+    "customerTypes": {
+      "household": "Household",
+      "dairy_society": "Dairy Society",
+      "shop": "Shop",
+      "hotel": "Hotel",
+      "other": "Other"
+    }
   }
 }
