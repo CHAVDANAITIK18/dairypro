@@ -26,7 +26,10 @@
     "archive": "आर्काइव करें",
     "search": "खोजें",
     "all": "सभी",
-    "loginRequired": "इस सुविधा का उपयोग करने के लिए कृपया लॉगिन करें।"
+    "loginRequired": "इस सुविधा का उपयोग करने के लिए कृपया लॉगिन करें।",
+    "installApp": "ऐप इंस्टॉल करें",
+    "installShort": "इंस्टॉल",
+    "installGuide": "Chrome में ऊपर ⋮ मेनू दबाएं → 'Install app' या 'Add to Home screen' चुनें। iPhone (Safari) में Share ↑ → 'Add to Home Screen' चुनें।"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",

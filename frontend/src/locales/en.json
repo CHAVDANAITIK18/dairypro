@@ -26,7 +26,10 @@
     "archive": "Archive",
     "search": "Search",
     "all": "All",
-    "loginRequired": "Please sign in to access this feature."
+    "loginRequired": "Please sign in to access this feature.",
+    "installApp": "Install App",
+    "installShort": "Install",
+    "installGuide": "In Chrome, open the ⋮ menu and tap 'Install app' or 'Add to Home screen'. On iPhone Safari, tap Share ↑ → 'Add to Home Screen'."
   },
   "nav": {
     "dashboard": "Dashboard",

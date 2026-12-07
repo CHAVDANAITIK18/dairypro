@@ -26,7 +26,10 @@
     "archive": "આર્કાઇવ કરો",
     "search": "શોધો",
     "all": "બધા",
-    "loginRequired": "આ સુવિધા વાપરવા માટે કૃપા કરીને લૉગિન કરો."
+    "loginRequired": "આ સુવિધા વાપરવા માટે કૃપા કરીને લૉગિન કરો.",
+    "installApp": "એપ ઇન્સ્ટોલ કરો",
+    "installShort": "ઇન્સ્ટોલ",
+    "installGuide": "Chrome માં જમણી બાજુ ⋮ મેનૂ દબાવો → 'Install app' અથવા 'Add to Home screen' પસંદ કરો. iPhone (Safari) માં Share ↑ → 'Add to Home Screen' દબાવો."
   },
   "nav": {
     "dashboard": "ડેશબોર્ડ",

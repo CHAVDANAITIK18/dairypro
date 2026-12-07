@@ -16,6 +16,7 @@ import { Link, useLocation } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import { BrandLogo } from "./BrandLogo";
+import { InstallAppButton } from "./InstallAppButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -94,7 +95,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="hidden text-sm font-medium text-slate-600 lg:block">
               {t("dashboard.subtitle")}
             </div>
-            <LanguageSwitcher />
+            <div className="flex items-center gap-2">
+              <InstallAppButton />
+              <LanguageSwitcher />
+            </div>
           </header>
 
           <main className="flex-1 p-4 sm:p-6">{children}</main>
