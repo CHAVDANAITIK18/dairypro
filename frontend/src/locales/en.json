@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "name": "DairyPro",
+    "tagline": "Smart Dairy. Better Farming."
+  },
+  "common": {
+    "loading": "Loading...",
+    "errorTitle": "Something went wrong",
+    "retry": "Try Again",
+    "emptyTitle": "No records yet",
+    "emptySubtitle": "Add a new entry to get started.",
+    "comingInPhase": "This module will be activated in the upcoming development phase",
+    "language": "Language",
+    "backToDashboard": "Back to Dashboard",
+    "exploreFeatures": "Explore Features",
+    "getStarted": "Get Started",
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "forgotPassword": "Forgot Password?",
+    "activeFarm": "Active Farm",
+    "defaultFarmLabel": "My Dairy Farm"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "animals": "Animals",
+    "milk": "Milk",
+    "sales": "Sales",
+    "more": "More"
+  },
+  "screens": {
+    "splash": "Splash Screen",
+    "welcome": "Welcome Screen",
+    "login": "Login",
+    "register": "Registration",
+    "forgotPassword": "Forgot Password",
+    "dashboard": "Main Dashboard",
+    "animals": "Animal Management",
+    "addAnimal": "Add Animal",
+    "animalDetails": "Animal Details",
+    "digitalIdCard": "Digital Animal Identity Card",
+    "milkProduction": "Milk Production",
+    "milkSales": "Milk Sales",
+    "customers": "Customers",
+    "payments": "Payments",
+    "pregnancies": "Pregnancy Management",
+    "breeding": "Breeding Records",
+    "vaccinations": "Vaccination",
+    "health": "Animal Health",
+    "feedExpenses": "Feed Expenses",
+    "otherExpenses": "Other Expenses",
+    "analytics": "Income & Profit",
+    "veterinary": "Veterinary Services",
+    "notifications": "Notifications",
+    "subscription": "Subscription",
+    "profile": "User Profile",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "welcomeFarmer": "Welcome, Dairy Farmer",
+    "subtitle": "Today's dairy farm overview and quick actions",
+    "quickActions": "Quick Actions",
+    "allModules": "All Modules (26 Screens)",
+    "kpi": {
+      "totalAnimals": "Total Animals",
+      "todayMilk": "Today's Milk (L)",
+      "monthlyRevenue": "Monthly Sales (₹)",
+      "netProfit": "Net Profit (₹)"
+    },
+    "setupBanner": "Database and API modules are being wired incrementally — all 26 screen routes are ready."
+  },
+  "welcome": {
+    "headline": "Complete Digital Management for Your Dairy Farm",
+    "description": "Manage every cow and buffalo profile, digital QR ID card, daily milk, sales, vaccinations, breeding, and profit in one place."
+  }
+}

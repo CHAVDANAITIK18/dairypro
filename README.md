@@ -1,0 +1,56 @@
+# DairyPro – Complete Dairy Management System
+
+**Tagline:** *Smart Dairy. Better Farming.*
+
+DairyPro is a multilingual (`ગુજરાતી` default, `हिन्दी`, `English`) digital dairy management platform built for Indian dairy farmers, cattle owners, and dairy businesses.
+
+---
+
+## Architecture & Stack
+
+- **Backend:** Python 3.14 + FastAPI + SQLAlchemy 2.0 + Alembic + Psycopg 3
+- **Database:** PostgreSQL 17
+- **Frontend:** Mobile-First PWA (React + TypeScript + Vite + Tailwind CSS + `i18next`)
+- **Documentation:** See [docs/README.md](./docs/README.md)
+
+---
+
+## Quick Setup (Development)
+
+### 1. Environment Variables
+```bash
+cp .env.example .env
+```
+
+### 2. Backend Setup
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+uvicorn app.main:app --reload --port 8000
+```
+
+### 3. Frontend Setup & Verification
+```bash
+cd frontend
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+### 4. Backend Tests & Lint
+```bash
+.\backend\.venv\Scripts\python.exe -m pytest backend\tests -v
+.\backend\.venv\Scripts\ruff.exe check backend
+```
+
+---
+
+## Development Status
+
+- **Phase 1:** Requirement Analysis, System Architecture, ER Diagram, API Spec, Roadmap & Risk Register — **Complete** ([docs/](./docs/))
+- **Phase 2:** UI/UX Design Tokens, Multilingual Setup (`gu`/`hi`/`en`), and Project Scaffolding — **Complete**
+- **Phase 3 (Next):** Database Design, SQLAlchemy Models & Alembic Migrations (PostgreSQL 17)

@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "name": "DairyPro",
+    "tagline": "સ્માર્ટ ડેરી. બહેતર ખેતી."
+  },
+  "common": {
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "errorTitle": "કંઈક ખોટું થયું",
+    "retry": "ફરી પ્રયાસ કરો",
+    "emptyTitle": "હજુ કોઈ માહિતી નથી",
+    "emptySubtitle": "શરૂ કરવા માટે નવી નોંધ ઉમેરો.",
+    "comingInPhase": "આ મોડ્યુલ આગામી તબક્કામાં સક્રિય થશે",
+    "language": "ભાષા",
+    "backToDashboard": "ડેશબોર્ડ પર જાઓ",
+    "exploreFeatures": "સુવિધાઓ જુઓ",
+    "getStarted": "શરૂ કરો",
+    "signIn": "લૉગિન કરો",
+    "createAccount": "નવું ખાતું બનાવો",
+    "forgotPassword": "પાસવર્ડ ભૂલી ગયા?",
+    "activeFarm": "સક્રિય ફાર્મ",
+    "defaultFarmLabel": "મારું ડેરી ફાર્મ"
+  },
+  "nav": {
+    "dashboard": "ડેશબોર્ડ",
+    "animals": "પશુઓ",
+    "milk": "દૂધ",
+    "sales": "વેચાણ",
+    "more": "વધુ"
+  },
+  "screens": {
+    "splash": "સ્પ્લેશ સ્ક્રીન",
+    "welcome": "સ્વાગત સ્ક્રીન",
+    "login": "લૉગિન",
+    "register": "નોંધણી",
+    "forgotPassword": "પાસવર્ડ રીસેટ",
+    "dashboard": "મુખ્ય ડેશબોર્ડ",
+    "animals": "પશુ વ્યવસ્થાપન",
+    "addAnimal": "નવું પશુ ઉમેરો",
+    "animalDetails": "પશુની વિગતો",
+    "digitalIdCard": "ડિજિટલ પશુ ઓળખ કાર્ડ",
+    "milkProduction": "દૂધ ઉત્પાદન",
+    "milkSales": "દૂધ વેચાણ",
+    "customers": "ગ્રાહકો",
+    "payments": "ચુકવણી",
+    "pregnancies": "ગર્ભાવસ્થા વ્યવસ્થાપન",
+    "breeding": "પ્રજનન નોંધો",
+    "vaccinations": "રસીકરણ",
+    "health": "પશુ આરોગ્ય",
+    "feedExpenses": "ચારા અને દાણ ખર્ચ",
+    "otherExpenses": "અન્ય ખર્ચ",
+    "analytics": "આવક અને નફો",
+    "veterinary": "પશુ ચિકિત્સક સેવાઓ",
+    "notifications": "સૂચનાઓ અને રિમાઇન્ડર",
+    "subscription": "સબ્સ્ક્રિપ્શન પ્લાન",
+    "profile": "વપરાશકર્તા પ્રોફાઇલ",
+    "settings": "સેટિંગ્સ"
+  },
+  "dashboard": {
+    "welcomeFarmer": "નમસ્તે ખેડૂત મિત્ર",
+    "subtitle": "આજના ડેરી ફાર્મની સ્થિતિ અને ઝડપી કામગીરી",
+    "quickActions": "ઝડપી કામગીરી",
+    "allModules": "બધા મોડ્યુલો (26 સ્ક્રીન)",
+    "kpi": {
+      "totalAnimals": "કુલ પશુઓ",
+      "todayMilk": "આજનું દૂધ (લિટર)",
+      "monthlyRevenue": "માસિક વેચાણ (₹)",
+      "netProfit": "ચોખ્ખો નફો (₹)"
+    },
+    "setupBanner": "ડેટાબેઝ અને મોડ્યુલ ક્રમશઃ જોડાઈ રહ્યા છે — બધી 26 સ્ક્રીન નેવિગેશન તૈયાર છે."
+  },
+  "welcome": {
+    "headline": "તમારા ડેરી ફાર્મનું સંપૂર્ણ ડિજિટલ સંચાલન",
+    "description": "દરેક ગાય અને ભેંસની ઓળખ, દૈનિક દૂધ, વેચાણ, રસીકરણ, ગર્ભાવસ્થા અને નફા-નુકસાનનો હિસાબ એક જ સ્થળે."
+  }
+}

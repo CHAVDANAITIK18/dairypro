@@ -1,0 +1,16 @@
+{
+  "name": "DairyPro – Complete Dairy Management System",
+  "short_name": "DairyPro",
+  "description": "Smart Dairy. Better Farming.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#15803D",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

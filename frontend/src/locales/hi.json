@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "name": "DairyPro",
+    "tagline": "स्मार्ट डेयरी. बेहतर खेती."
+  },
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "errorTitle": "कुछ गलत हो गया",
+    "retry": "पुनः प्रयास करें",
+    "emptyTitle": "अभी कोई जानकारी नहीं है",
+    "emptySubtitle": "शुरू करने के लिए नई प्रविष्टि जोड़ें।",
+    "comingInPhase": "यह मॉड्यूल अगले चरण में सक्रिय होगा",
+    "language": "भाषा",
+    "backToDashboard": "डैशबोर्ड पर जाएं",
+    "exploreFeatures": "सुविधाएं देखें",
+    "getStarted": "शुरू करें",
+    "signIn": "लॉगिन करें",
+    "createAccount": "नया खाता बनाएं",
+    "forgotPassword": "पासवर्ड भूल गए?",
+    "activeFarm": "सक्रिय फ़ार्म",
+    "defaultFarmLabel": "मेरा डेयरी फ़ार्म"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "animals": "पशु",
+    "milk": "दूध",
+    "sales": "बिक्री",
+    "more": "अधिक"
+  },
+  "screens": {
+    "splash": "स्प्लैश स्क्रीन",
+    "welcome": "स्वागत स्क्रीन",
+    "login": "लॉगिन",
+    "register": "पंजीकरण",
+    "forgotPassword": "पासवर्ड रीसेट",
+    "dashboard": "मुख्य डैशबोर्ड",
+    "animals": "पशु प्रबंधन",
+    "addAnimal": "नया पशु जोड़ें",
+    "animalDetails": "पशु विवरण",
+    "digitalIdCard": "डिजिटल पशु पहचान कार्ड",
+    "milkProduction": "दूध उत्पादन",
+    "milkSales": "दूध बिक्री",
+    "customers": "ग्राहक",
+    "payments": "भुगतान",
+    "pregnancies": "गर्भावस्था प्रबंधन",
+    "breeding": "प्रजनन रिकॉर्ड",
+    "vaccinations": "टीकाकरण",
+    "health": "पशु स्वास्थ्य",
+    "feedExpenses": "चारा और दाना खर्च",
+    "otherExpenses": "अन्य खर्च",
+    "analytics": "आय और लाभ",
+    "veterinary": "पशु चिकित्सा सेवाएं",
+    "notifications": "सूचनाएं और रिमाइंडर",
+    "subscription": "सदस्यता योजना",
+    "profile": "उपयोगकर्ता प्रोफ़ाइल",
+    "settings": "सेटिंग्स"
+  },
+  "dashboard": {
+    "welcomeFarmer": "नमस्ते किसान मित्र",
+    "subtitle": "आज के डेयरी फ़ार्म की स्थिति और त्वरित कार्य",
+    "quickActions": "त्वरित कार्य",
+    "allModules": "सभी मॉड्यूल (26 स्क्रीन)",
+    "kpi": {
+      "totalAnimals": "कुल पशु",
+      "todayMilk": "आज का दूध (लीटर)",
+      "monthlyRevenue": "मासिक बिक्री (₹)",
+      "netProfit": "शुद्ध लाभ (₹)"
+    },
+    "setupBanner": "डेटाबेस और मॉड्यूल क्रमानुसार जुड़ रहे हैं — सभी 26 स्क्रीन नेविगेशन तैयार है।"
+  },
+  "welcome": {
+    "headline": "आपके डेयरी फ़ार्म का संपूर्ण डिजिटल प्रबंधन",
+    "description": "हर गाय और भैंस का डिजिटल कार्ड, दैनिक दूध, बिक्री, टीकाकरण, गर्भावस्था और लाभ-हानि का हिसाब एक ही मंच पर।"
+  }
+}

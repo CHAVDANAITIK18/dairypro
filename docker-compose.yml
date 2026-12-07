@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: dairypro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dairypro
+      POSTGRES_PASSWORD: dairypro_dev_password
+      POSTGRES_DB: dairypro
+    ports:
+      - "5432:5432"
+    volumes:
+      - dairypro_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dairypro -d dairypro"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: dairypro-api
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+
+volumes:
+  dairypro_pgdata:
