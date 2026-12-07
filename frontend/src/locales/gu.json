@@ -272,5 +272,16 @@
     "fullHistory": "સંપૂર્ણ પશુ ઇતિહાસ",
     "scanLookupPlaceholder": "QR ટોકન દાખલ કરો...",
     "openPublicCard": "QR કાર્ડ ખોલો"
+  },
+  "services": {
+    "findNearbyVets": "નજીકના પશુ ચિકિત્સક શોધો",
+    "useMyLocation": "મારું સ્થાન વાપરો",
+    "radiusKm": "ત્રિજ્યા (કિમી)",
+    "mapsNotConfiguredTitle": "Google Maps API હજુ સુધી સેટ નથી",
+    "openInMaps": "નકશામાં ખોલો",
+    "checkReminders": "નવા રિમાઇન્ડર તપાસો",
+    "markAllRead": "બધા વાંચેલા માર્ક કરો",
+    "markRead": "વાંચેલ",
+    "unread": "ન વાંચેલા"
   }
 }

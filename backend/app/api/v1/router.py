@@ -11,7 +11,9 @@ from app.api.v1 import (
     health_records,
     id_card,
     milk,
+    notifications,
     sales,
+    veterinary,
 )
 
 api_router = APIRouter()
@@ -26,3 +28,5 @@ api_router.include_router(breeding.router)
 api_router.include_router(health_records.router)
 api_router.include_router(expenses.router)
 api_router.include_router(analytics.router)
+api_router.include_router(veterinary.router)
+api_router.include_router(notifications.router)

@@ -272,5 +272,16 @@
     "fullHistory": "Complete Animal History",
     "scanLookupPlaceholder": "Paste QR token...",
     "openPublicCard": "Open QR Card"
+  },
+  "services": {
+    "findNearbyVets": "Find Nearby Veterinarians",
+    "useMyLocation": "Use Current Location",
+    "radiusKm": "Radius (km)",
+    "mapsNotConfiguredTitle": "Google Maps API Not Configured",
+    "openInMaps": "Open in Maps",
+    "checkReminders": "Check Due Reminders",
+    "markAllRead": "Mark All Read",
+    "markRead": "Mark Read",
+    "unread": "Unread"
   }
 }

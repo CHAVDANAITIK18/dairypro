@@ -306,6 +306,35 @@ export interface DigitalIdCardDto {
   }[];
 }
 
+export interface NearbyVetResponseDto {
+  status: "ok" | "not_configured" | "upstream_error";
+  provider: string;
+  message: string;
+  setup_instructions: string | null;
+  results: {
+    name: string;
+    address: string | null;
+    phone_number: string | null;
+    distance_km: number | null;
+    latitude: number;
+    longitude: number;
+    maps_url: string;
+    rating: number | null;
+  }[];
+}
+
+export interface NotificationListDto {
+  unread_count: number;
+  items: {
+    id: string;
+    category: string;
+    title: string;
+    body: string;
+    is_read: boolean;
+    created_at: string;
+  }[];
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

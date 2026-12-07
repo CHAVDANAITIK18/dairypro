@@ -272,5 +272,16 @@
     "fullHistory": "संपूर्ण पशु इतिहास",
     "scanLookupPlaceholder": "QR टोकन दर्ज करें...",
     "openPublicCard": "QR कार्ड खोलें"
+  },
+  "services": {
+    "findNearbyVets": "नजदीकी पशु चिकित्सक खोजें",
+    "useMyLocation": "मेरा स्थान उपयोग करें",
+    "radiusKm": "दायरा (किमी)",
+    "mapsNotConfiguredTitle": "Google Maps API अभी कॉन्फ़िगर नहीं है",
+    "openInMaps": "मैप में खोलें",
+    "checkReminders": "नए रिमाइंडर जांचें",
+    "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
+    "markRead": "पढ़ा गया",
+    "unread": "अपठित"
   }
 }

@@ -96,4 +96,13 @@ describe("DairyPro UI, Localization & Phase 4 Auth/Animals Routes", () => {
     );
     expect(screen.getByRole("heading", { name: "ડિજિટલ પશુ ઓળખ કાર્ડ" })).toBeInTheDocument();
   });
+
+  it("renders veterinary services and notifications routes in Gujarati", () => {
+    render(
+      <MemoryRouter initialEntries={["/veterinary"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "પશુ ચિકિત્સક સેવાઓ" })).toBeInTheDocument();
+  });
 });
