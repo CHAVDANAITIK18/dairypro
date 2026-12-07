@@ -198,6 +198,70 @@ export interface HealthRecordDto {
   recovery_status: "ongoing" | "recovered" | "chronic";
 }
 
+export interface FeedExpenseDto {
+  id: string;
+  animal_id: string | null;
+  animal_name: string | null;
+  expense_date: string;
+  feed_category: "cattle_feed" | "green_fodder" | "dry_fodder" | "mineral_mix" | "other_feed";
+  item_name: string;
+  quantity_kg: string | null;
+  unit_price: string | null;
+  total_cost: string;
+  supplier_name: string | null;
+}
+
+export interface OtherExpenseDto {
+  id: string;
+  animal_id: string | null;
+  animal_name: string | null;
+  expense_date: string;
+  category:
+    | "medicines"
+    | "veterinary_fees"
+    | "labour"
+    | "electricity"
+    | "equipment"
+    | "transportation"
+    | "other";
+  title: string;
+  amount: string;
+  source_type: string;
+}
+
+export interface DashboardKpiDto {
+  total_animals: number;
+  active_animals: number;
+  total_milk_litres: string;
+  today_milk_litres: string;
+  total_milk_sales_litres: string;
+  total_billed_income: string;
+  total_cash_collected: string;
+  outstanding_receivables: string;
+  total_feed_expenses: string;
+  total_other_expenses: string;
+  total_expenses: string;
+  net_profit: string;
+  net_cash_flow: string;
+}
+
+export interface MonthlyProfitLossDto {
+  month: string;
+  billed_income: string;
+  cash_collected: string;
+  total_expenses: string;
+  net_profit: string;
+}
+
+export interface AnimalPerformanceDto {
+  animal_id: string;
+  animal_code: string;
+  animal_name: string;
+  total_milk_litres: string;
+  allocated_expenses: string;
+  cost_per_litre: string | null;
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

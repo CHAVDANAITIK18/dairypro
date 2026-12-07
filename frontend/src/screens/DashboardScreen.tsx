@@ -1,18 +1,52 @@
+import { useEffect, useState } from "react";
 import { ArrowUpRight, IndianRupee, Milk, PawPrint, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
+import { apiFetch, type DashboardKpiDto } from "../api/client";
 import { ALL_SCREENS } from "../app/routes";
 import { AppShell } from "../components/AppShell";
+import { useAuth } from "../context/AuthContext";
 
 export function DashboardScreen() {
   const { t } = useTranslation();
+  const { accessToken, activeFarmId, isAuthenticated } = useAuth();
+  const [kpi, setKpi] = useState<DashboardKpiDto | null>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated || !accessToken || !activeFarmId) {
+      setKpi(null);
+      return;
+    }
+    void apiFetch<DashboardKpiDto>("/analytics/dashboard", {
+      token: accessToken,
+      farmId: activeFarmId,
+    })
+      .then(setKpi)
+      .catch(() => setKpi(null));
+  }, [isAuthenticated, accessToken, activeFarmId]);
 
   const kpis = [
-    { label: t("dashboard.kpi.totalAnimals"), value: "—", icon: PawPrint },
-    { label: t("dashboard.kpi.todayMilk"), value: "—", icon: Milk },
-    { label: t("dashboard.kpi.monthlyRevenue"), value: "—", icon: IndianRupee },
-    { label: t("dashboard.kpi.netProfit"), value: "—", icon: TrendingUp },
+    {
+      label: t("dashboard.kpi.totalAnimals"),
+      value: kpi ? String(kpi.total_animals) : "—",
+      icon: PawPrint,
+    },
+    {
+      label: t("dashboard.kpi.todayMilk"),
+      value: kpi ? `${kpi.today_milk_litres} L` : "—",
+      icon: Milk,
+    },
+    {
+      label: t("dashboard.kpi.monthlyRevenue"),
+      value: kpi ? `₹${kpi.total_billed_income}` : "—",
+      icon: IndianRupee,
+    },
+    {
+      label: t("dashboard.kpi.netProfit"),
+      value: kpi ? `₹${kpi.net_profit}` : "—",
+      icon: TrendingUp,
+    },
   ];
 
   return (

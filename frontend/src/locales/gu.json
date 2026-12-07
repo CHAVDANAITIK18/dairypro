@@ -222,5 +222,43 @@
       "recovered": "સાજું થયું",
       "chronic": "લાંબા ગાળાની"
     }
+  },
+  "finance": {
+    "addFeedExpense": "ચારા / દાણ ખર્ચ ઉમેરો",
+    "addOtherExpense": "અન્ય ખર્ચ ઉમેરો",
+    "itemName": "વસ્તુનું નામ",
+    "quantityKg": "જથ્થો (કિગ્રા)",
+    "unitPrice": "ભાવ (₹/કિગ્રા)",
+    "totalCost": "કુલ ખર્ચ (₹)",
+    "title": "ખર્ચની વિગત",
+    "amount": "રકમ (₹)",
+    "category": "શ્રેણી",
+    "wholeFarm": "આખા ફાર્મ માટે",
+    "totalExpenses": "કુલ ખર્ચ",
+    "feedTotal": "ચારા અને દાણ",
+    "otherTotal": "અન્ય ખર્ચ",
+    "netProfit": "ચોખ્ખો નફો",
+    "netCashFlow": "રોકડ પ્રવાહ",
+    "billedIncome": "કુલ વેચાણ આવક",
+    "cashCollected": "મળેલ રોકડ/UPI",
+    "receivables": "લેવાના બાકી",
+    "monthlyChart": "માસિક આવક વિરુદ્ધ ખર્ચ",
+    "animalPerformance": "પશુ મુજબ કામગીરી",
+    "feedCategories": {
+      "cattle_feed": "પશુ દાણ",
+      "green_fodder": "લીલો ચારો",
+      "dry_fodder": "સૂકો ચારો",
+      "mineral_mix": "મિનરલ મિક્સ",
+      "other_feed": "અન્ય ચારો"
+    },
+    "otherCategories": {
+      "medicines": "દવાઓ",
+      "veterinary_fees": "વેટરનરી ફી",
+      "labour": "મજૂરી",
+      "electricity": "વીજળી",
+      "equipment": "સાધનો",
+      "transportation": "પરિવહન",
+      "other": "અન્ય"
+    }
   }
 }

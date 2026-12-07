@@ -14,6 +14,11 @@ import {
 } from "./screens/AuthScreens";
 import { DashboardScreen } from "./screens/DashboardScreen";
 import {
+  FeedExpensesScreen,
+  IncomeProfitScreen,
+  OtherExpensesScreen,
+} from "./screens/FinanceScreens";
+import {
   BreedingScreen,
   HealthRecordsScreen,
   PregnanciesScreen,
@@ -46,6 +51,9 @@ const IMPLEMENTED_PATHS = new Set([
   "/pregnancies",
   "/vaccinations",
   "/health",
+  "/expenses/feed",
+  "/expenses/other",
+  "/analytics",
 ]);
 
 export function AppRoutes() {
@@ -71,6 +79,9 @@ export function AppRoutes() {
         <Route path="/pregnancies" element={<PregnanciesScreen />} />
         <Route path="/vaccinations" element={<VaccinationsScreen />} />
         <Route path="/health" element={<HealthRecordsScreen />} />
+        <Route path="/expenses/feed" element={<FeedExpensesScreen />} />
+        <Route path="/expenses/other" element={<OtherExpensesScreen />} />
+        <Route path="/analytics" element={<IncomeProfitScreen />} />
 
         {ALL_SCREENS.filter((s) => !IMPLEMENTED_PATHS.has(s.path)).map((screen) => (
           <Route

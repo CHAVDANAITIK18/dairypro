@@ -222,5 +222,43 @@
       "recovered": "Recovered",
       "chronic": "Chronic"
     }
+  },
+  "finance": {
+    "addFeedExpense": "Add Feed Expense",
+    "addOtherExpense": "Add Other Expense",
+    "itemName": "Item Name",
+    "quantityKg": "Quantity (kg)",
+    "unitPrice": "Rate (₹/kg)",
+    "totalCost": "Total Cost (₹)",
+    "title": "Expense Title",
+    "amount": "Amount (₹)",
+    "category": "Category",
+    "wholeFarm": "Whole Farm",
+    "totalExpenses": "Total Expenses",
+    "feedTotal": "Feed & Fodder",
+    "otherTotal": "Other Expenses",
+    "netProfit": "Net Profit",
+    "netCashFlow": "Net Cash Flow",
+    "billedIncome": "Billed Milk Sales",
+    "cashCollected": "Cash / UPI Received",
+    "receivables": "Outstanding Receivables",
+    "monthlyChart": "Monthly Income vs Expenses",
+    "animalPerformance": "Animal-wise Performance",
+    "feedCategories": {
+      "cattle_feed": "Cattle Feed",
+      "green_fodder": "Green Fodder",
+      "dry_fodder": "Dry Fodder",
+      "mineral_mix": "Mineral Mix",
+      "other_feed": "Other Feed"
+    },
+    "otherCategories": {
+      "medicines": "Medicines",
+      "veterinary_fees": "Veterinary Fees",
+      "labour": "Labour",
+      "electricity": "Electricity",
+      "equipment": "Equipment",
+      "transportation": "Transportation",
+      "other": "Other"
+    }
   }
 }

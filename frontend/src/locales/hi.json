@@ -222,5 +222,43 @@
       "recovered": "स्वस्थ",
       "chronic": "दीर्घकालिक"
     }
+  },
+  "finance": {
+    "addFeedExpense": "चारा / दाना खर्च जोड़ें",
+    "addOtherExpense": "अन्य खर्च जोड़ें",
+    "itemName": "सामग्री का नाम",
+    "quantityKg": "मात्रा (किग्रा)",
+    "unitPrice": "दर (₹/किग्रा)",
+    "totalCost": "कुल खर्च (₹)",
+    "title": "खर्च का विवरण",
+    "amount": "राशि (₹)",
+    "category": "श्रेणी",
+    "wholeFarm": "पूरे फ़ार्म के लिए",
+    "totalExpenses": "कुल खर्च",
+    "feedTotal": "चारा और दाना",
+    "otherTotal": "अन्य खर्च",
+    "netProfit": "शुद्ध लाभ",
+    "netCashFlow": "नकद प्रवाह",
+    "billedIncome": "कुल बिक्री आय",
+    "cashCollected": "प्राप्त नकद/UPI",
+    "receivables": "बकाया राशि",
+    "monthlyChart": "मासिक आय बनाम खर्च",
+    "animalPerformance": "पशु अनुसार प्रदर्शन",
+    "feedCategories": {
+      "cattle_feed": "पशु दाना",
+      "green_fodder": "हरा चारा",
+      "dry_fodder": "सूखा चारा",
+      "mineral_mix": "मिनरल मिक्स",
+      "other_feed": "अन्य चारा"
+    },
+    "otherCategories": {
+      "medicines": "दवाइयां",
+      "veterinary_fees": "पशु चिकित्सा शुल्क",
+      "labour": "मजदूरी",
+      "electricity": "बिजली",
+      "equipment": "उपकरण",
+      "transportation": "परिवहन",
+      "other": "अन्य"
+    }
   }
 }
