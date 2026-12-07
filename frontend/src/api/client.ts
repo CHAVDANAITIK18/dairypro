@@ -335,6 +335,38 @@ export interface NotificationListDto {
   }[];
 }
 
+export interface PlanDto {
+  plan_code: string;
+  name_gu: string;
+  name_hi: string;
+  name_en: string;
+  price_inr: string;
+  max_animals: number;
+  max_farms: number;
+  advanced_analytics: boolean;
+  data_export: boolean;
+}
+
+export interface SubscriptionMeDto {
+  plan_code: string;
+  status: string;
+  is_premium: boolean;
+  max_animals: number;
+  animals_used: number;
+  max_farms: number;
+  farms_used: number;
+  can_export_data: boolean;
+}
+
+export interface AdDto {
+  id: string;
+  advertiser_name: string;
+  category: string;
+  title: string;
+  body: string | null;
+  target_url: string | null;
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;

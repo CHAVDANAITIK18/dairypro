@@ -283,5 +283,16 @@
     "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
     "markRead": "पढ़ा गया",
     "unread": "अपठित"
+  },
+  "billing": {
+    "currentPlan": "वर्तमान प्लान",
+    "animalsQuota": "पशु सीमा",
+    "farmsQuota": "फ़ार्म सीमा",
+    "upgrade": "अपग्रेड करें",
+    "exportCsv": "CSV डेटा डाउनलोड करें",
+    "sponsoredPartners": "प्रायोजित डेयरी भागीदार",
+    "perMonth": "/माह",
+    "freeBadge": "मुफ़्त",
+    "premiumRequired": "CSV निर्यात के लिए प्रीमियम प्लान आवश्यक है"
   }
 }

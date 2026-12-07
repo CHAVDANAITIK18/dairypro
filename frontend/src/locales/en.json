@@ -283,5 +283,16 @@
     "markAllRead": "Mark All Read",
     "markRead": "Mark Read",
     "unread": "Unread"
+  },
+  "billing": {
+    "currentPlan": "Current Plan",
+    "animalsQuota": "Animal Quota",
+    "farmsQuota": "Farm Quota",
+    "upgrade": "Upgrade Plan",
+    "exportCsv": "Export CSV Report",
+    "sponsoredPartners": "Sponsored Agri-Partners",
+    "perMonth": "/period",
+    "freeBadge": "Free",
+    "premiumRequired": "Premium subscription required for CSV export"
   }
 }

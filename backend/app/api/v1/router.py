@@ -4,6 +4,7 @@ from app.api.v1 import (
     analytics,
     animals,
     auth,
+    billing,
     breeding,
     expenses,
     farms,
@@ -30,3 +31,4 @@ api_router.include_router(expenses.router)
 api_router.include_router(analytics.router)
 api_router.include_router(veterinary.router)
 api_router.include_router(notifications.router)
+api_router.include_router(billing.router)

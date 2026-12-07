@@ -283,5 +283,16 @@
     "markAllRead": "બધા વાંચેલા માર્ક કરો",
     "markRead": "વાંચેલ",
     "unread": "ન વાંચેલા"
+  },
+  "billing": {
+    "currentPlan": "વર્તમાન પ્લાન",
+    "animalsQuota": "પશુ મર્યાદા",
+    "farmsQuota": "ફાર્મ મર્યાદા",
+    "upgrade": "અપગ્રેડ કરો",
+    "exportCsv": "CSV ડેટા ડાઉનલોડ કરો",
+    "sponsoredPartners": "પ્રાયોજિત ડેરી ભાગીદારો",
+    "perMonth": "/મહિનો",
+    "freeBadge": "મફત",
+    "premiumRequired": "CSV નિકાસ માટે પ્રીમિયમ પ્લાન જરૂરી છે"
   }
 }
