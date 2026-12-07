@@ -9,8 +9,8 @@ export function SplashScreen() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-green-800 via-green-700 to-green-900 p-6 text-white">
       <div className="flex flex-col items-center gap-5 rounded-3xl bg-white/10 p-10 text-center backdrop-blur-md">
-        <div className="rounded-2xl bg-white p-4 shadow-xl">
-          <BrandLogo size="lg" />
+        <div className="rounded-3xl bg-white p-4 shadow-xl">
+          <BrandLogo variant="full" />
         </div>
         <p className="max-w-sm text-sm text-green-50">{t("welcome.headline")}</p>
         <Link
