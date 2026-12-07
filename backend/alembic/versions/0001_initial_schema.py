@@ -35,7 +35,9 @@ def upgrade() -> None:
         sa.Column("last_login_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("mobile_number IS NOT NULL OR email IS NOT NULL", name="ck_users_mobile_or_email_required"),
+        sa.CheckConstraint(
+            "mobile_number IS NOT NULL OR email IS NOT NULL", name="ck_users_mobile_or_email_required"
+        ),
         sa.CheckConstraint("role IN ('farmer', 'admin', 'veterinarian')", name="ck_users_valid_user_role"),
         sa.CheckConstraint("preferred_language IN ('gu', 'hi', 'en')", name="ck_users_valid_language"),
         sa.PrimaryKeyConstraint("id", name="pk_users"),
@@ -60,7 +62,9 @@ def upgrade() -> None:
         sa.Column("is_archived", sa.Boolean(), nullable=False, server_default=sa.text("false")),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.ForeignKeyConstraint(["owner_id"], ["users.id"], name="fk_farms_owner_id_users", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["owner_id"], ["users.id"], name="fk_farms_owner_id_users", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_farms"),
     )
     op.create_index("ix_farms_owner_id", "farms", ["owner_id"])
@@ -76,7 +80,9 @@ def upgrade() -> None:
         sa.Column("revoked_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_user_sessions_user_id_users", ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(
+            ["user_id"], ["users.id"], name="fk_user_sessions_user_id_users", ondelete="CASCADE"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_user_sessions"),
         sa.UniqueConstraint("refresh_token_hash", name="uq_user_sessions_refresh_token_hash"),
     )
@@ -94,8 +100,13 @@ def upgrade() -> None:
         sa.Column("consumed_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("purpose IN ('register', 'login', 'password_reset')", name="ck_otp_verifications_valid_otp_purpose"),
-        sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_otp_verifications_user_id_users", ondelete="CASCADE"),
+        sa.CheckConstraint(
+            "purpose IN ('register', 'login', 'password_reset')",
+            name="ck_otp_verifications_valid_otp_purpose",
+        ),
+        sa.ForeignKeyConstraint(
+            ["user_id"], ["users.id"], name="fk_otp_verifications_user_id_users", ondelete="CASCADE"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_otp_verifications"),
     )
     op.create_index("ix_otp_identifier_purpose", "otp_verifications", ["identifier", "purpose"])
@@ -121,17 +132,25 @@ def upgrade() -> None:
         sa.Column("is_archived", sa.Boolean(), nullable=False, server_default=sa.text("false")),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("animal_type IN ('cow', 'buffalo', 'goat', 'sheep', 'other')", name="ck_animals_valid_animal_type"),
+        sa.CheckConstraint(
+            "animal_type IN ('cow', 'buffalo', 'goat', 'sheep', 'other')", name="ck_animals_valid_animal_type"
+        ),
         sa.CheckConstraint("gender IN ('female', 'male')", name="ck_animals_valid_animal_gender"),
         sa.CheckConstraint("status IN ('active', 'sold', 'deceased')", name="ck_animals_valid_animal_status"),
         sa.CheckConstraint("weight_kg IS NULL OR weight_kg > 0", name="ck_animals_positive_weight"),
-        sa.CheckConstraint("purchase_price IS NULL OR purchase_price >= 0", name="ck_animals_non_negative_purchase_price"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_animals_farm_id_farms", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "purchase_price IS NULL OR purchase_price >= 0", name="ck_animals_non_negative_purchase_price"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_animals_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_animals"),
         sa.UniqueConstraint("farm_id", "animal_code", name="uq_animals_farm_code"),
         sa.UniqueConstraint("qr_token", name="uq_animals_qr_token"),
     )
-    op.create_index("ix_animals_farm_type_status", "animals", ["farm_id", "animal_type", "status", "is_archived"])
+    op.create_index(
+        "ix_animals_farm_type_status", "animals", ["farm_id", "animal_type", "status", "is_archived"]
+    )
     op.create_index(
         "uq_animals_farm_ear_tag",
         "animals",
@@ -150,8 +169,12 @@ def upgrade() -> None:
         sa.Column("uploaded_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_animal_images_animal_id_animals", ondelete="CASCADE"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_animal_images_farm_id_farms", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_animal_images_animal_id_animals", ondelete="CASCADE"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_animal_images_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_animal_images"),
     )
     op.create_index("ix_animal_images_animal_id", "animal_images", ["animal_id"])
@@ -172,10 +195,20 @@ def upgrade() -> None:
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.CheckConstraint("session IN ('morning', 'evening')", name="ck_milk_production_valid_milk_session"),
         sa.CheckConstraint("quantity_litres >= 0", name="ck_milk_production_non_negative_milk_qty"),
-        sa.CheckConstraint("fat_percentage IS NULL OR (fat_percentage >= 0 AND fat_percentage <= 20)", name="ck_milk_production_valid_fat_percentage"),
-        sa.CheckConstraint("snf_percentage IS NULL OR (snf_percentage >= 0 AND snf_percentage <= 20)", name="ck_milk_production_valid_snf_percentage"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_milk_production_animal_id_animals", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_milk_production_farm_id_farms", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "fat_percentage IS NULL OR (fat_percentage >= 0 AND fat_percentage <= 20)",
+            name="ck_milk_production_valid_fat_percentage",
+        ),
+        sa.CheckConstraint(
+            "snf_percentage IS NULL OR (snf_percentage >= 0 AND snf_percentage <= 20)",
+            name="ck_milk_production_valid_snf_percentage",
+        ),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_milk_production_animal_id_animals", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_milk_production_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_milk_production"),
         sa.UniqueConstraint("animal_id", "recorded_date", "session", name="uq_milk_animal_date_session"),
     )
@@ -193,9 +226,17 @@ def upgrade() -> None:
         sa.Column("is_archived", sa.Boolean(), nullable=False, server_default=sa.text("false")),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("customer_type IN ('household', 'dairy_society', 'shop', 'hotel', 'other')", name="ck_customers_valid_customer_type"),
-        sa.CheckConstraint("default_rate_per_litre IS NULL OR default_rate_per_litre >= 0", name="ck_customers_non_negative_default_rate"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_customers_farm_id_farms", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "customer_type IN ('household', 'dairy_society', 'shop', 'hotel', 'other')",
+            name="ck_customers_valid_customer_type",
+        ),
+        sa.CheckConstraint(
+            "default_rate_per_litre IS NULL OR default_rate_per_litre >= 0",
+            name="ck_customers_non_negative_default_rate",
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_customers_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_customers"),
     )
     op.create_index("ix_customers_farm_name", "customers", ["farm_id", "name"])
@@ -215,18 +256,28 @@ def upgrade() -> None:
         sa.Column("notes", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("session IN ('morning', 'evening', 'daily')", name="ck_milk_sales_valid_sale_session"),
+        sa.CheckConstraint(
+            "session IN ('morning', 'evening', 'daily')", name="ck_milk_sales_valid_sale_session"
+        ),
         sa.CheckConstraint("quantity_litres > 0", name="ck_milk_sales_positive_sale_qty"),
         sa.CheckConstraint("rate_per_litre >= 0", name="ck_milk_sales_non_negative_sale_rate"),
         sa.CheckConstraint("total_amount >= 0", name="ck_milk_sales_non_negative_sale_total"),
         sa.CheckConstraint("paid_amount >= 0", name="ck_milk_sales_non_negative_paid_amount"),
-        sa.CheckConstraint("payment_status IN ('pending', 'partial', 'paid')", name="ck_milk_sales_valid_payment_status"),
-        sa.ForeignKeyConstraint(["customer_id"], ["customers.id"], name="fk_milk_sales_customer_id_customers", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_milk_sales_farm_id_farms", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "payment_status IN ('pending', 'partial', 'paid')", name="ck_milk_sales_valid_payment_status"
+        ),
+        sa.ForeignKeyConstraint(
+            ["customer_id"], ["customers.id"], name="fk_milk_sales_customer_id_customers", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_milk_sales_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_milk_sales"),
     )
     op.create_index("ix_milk_sales_farm_date", "milk_sales", ["farm_id", "sale_date"])
-    op.create_index("ix_milk_sales_customer_status", "milk_sales", ["farm_id", "customer_id", "payment_status"])
+    op.create_index(
+        "ix_milk_sales_customer_status", "milk_sales", ["farm_id", "customer_id", "payment_status"]
+    )
 
     op.create_table(
         "payments",
@@ -242,10 +293,22 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.CheckConstraint("amount > 0", name="ck_payments_positive_payment_amount"),
-        sa.CheckConstraint("payment_method IN ('cash', 'upi', 'bank_transfer', 'other')", name="ck_payments_valid_payment_method"),
-        sa.ForeignKeyConstraint(["customer_id"], ["customers.id"], name="fk_payments_customer_id_customers", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_payments_farm_id_farms", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["milk_sale_id"], ["milk_sales.id"], name="fk_payments_milk_sale_id_milk_sales", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "payment_method IN ('cash', 'upi', 'bank_transfer', 'other')",
+            name="ck_payments_valid_payment_method",
+        ),
+        sa.ForeignKeyConstraint(
+            ["customer_id"], ["customers.id"], name="fk_payments_customer_id_customers", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_payments_farm_id_farms", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["milk_sale_id"],
+            ["milk_sales.id"],
+            name="fk_payments_milk_sale_id_milk_sales",
+            ondelete="RESTRICT",
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_payments"),
     )
     op.create_index("ix_payments_farm_date", "payments", ["farm_id", "payment_date"])
@@ -266,12 +329,23 @@ def upgrade() -> None:
         sa.Column("notes", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("feed_category IN ('cattle_feed', 'green_fodder', 'dry_fodder', 'mineral_mix', 'other_feed')", name="ck_feed_expenses_valid_feed_category"),
-        sa.CheckConstraint("quantity_kg IS NULL OR quantity_kg >= 0", name="ck_feed_expenses_non_negative_feed_qty"),
-        sa.CheckConstraint("unit_price IS NULL OR unit_price >= 0", name="ck_feed_expenses_non_negative_feed_unit_price"),
+        sa.CheckConstraint(
+            "feed_category IN ('cattle_feed', 'green_fodder', 'dry_fodder', 'mineral_mix', 'other_feed')",
+            name="ck_feed_expenses_valid_feed_category",
+        ),
+        sa.CheckConstraint(
+            "quantity_kg IS NULL OR quantity_kg >= 0", name="ck_feed_expenses_non_negative_feed_qty"
+        ),
+        sa.CheckConstraint(
+            "unit_price IS NULL OR unit_price >= 0", name="ck_feed_expenses_non_negative_feed_unit_price"
+        ),
         sa.CheckConstraint("total_cost >= 0", name="ck_feed_expenses_non_negative_feed_total"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_feed_expenses_animal_id_animals", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_feed_expenses_farm_id_farms", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_feed_expenses_animal_id_animals", ondelete="SET NULL"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_feed_expenses_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_feed_expenses"),
     )
     op.create_index("ix_feed_exp_farm_date", "feed_expenses", ["farm_id", "expense_date"])
@@ -291,11 +365,21 @@ def upgrade() -> None:
         sa.Column("notes", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("category IN ('medicines', 'veterinary_fees', 'labour', 'electricity', 'equipment', 'transportation', 'other')", name="ck_other_expenses_valid_other_expense_category"),
-        sa.CheckConstraint("source_type IN ('manual', 'health_record', 'vaccination', 'breeding')", name="ck_other_expenses_valid_expense_source_type"),
+        sa.CheckConstraint(
+            "category IN ('medicines', 'veterinary_fees', 'labour', 'electricity', 'equipment', 'transportation', 'other')",
+            name="ck_other_expenses_valid_other_expense_category",
+        ),
+        sa.CheckConstraint(
+            "source_type IN ('manual', 'health_record', 'vaccination', 'breeding')",
+            name="ck_other_expenses_valid_expense_source_type",
+        ),
         sa.CheckConstraint("amount >= 0", name="ck_other_expenses_non_negative_other_expense_amount"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_other_expenses_animal_id_animals", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_other_expenses_farm_id_farms", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_other_expenses_animal_id_animals", ondelete="SET NULL"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_other_expenses_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_other_expenses"),
     )
     op.create_index("ix_other_exp_farm_date", "other_expenses", ["farm_id", "expense_date"])
@@ -322,11 +406,22 @@ def upgrade() -> None:
         sa.Column("notes", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("dose_number IS NULL OR dose_number > 0", name="ck_vaccinations_positive_dose_number"),
+        sa.CheckConstraint(
+            "dose_number IS NULL OR dose_number > 0", name="ck_vaccinations_positive_dose_number"
+        ),
         sa.CheckConstraint("cost >= 0", name="ck_vaccinations_non_negative_vax_cost"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_vaccinations_animal_id_animals", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["expense_id"], ["other_expenses.id"], name="fk_vaccinations_expense_id_other_expenses", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_vaccinations_farm_id_farms", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_vaccinations_animal_id_animals", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["expense_id"],
+            ["other_expenses.id"],
+            name="fk_vaccinations_expense_id_other_expenses",
+            ondelete="SET NULL",
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_vaccinations_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_vaccinations"),
     )
     op.create_index("ix_vaccinations_due", "vaccinations", ["farm_id", "next_due_date"])
@@ -351,10 +446,22 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.CheckConstraint("medical_cost >= 0", name="ck_health_records_non_negative_medical_cost"),
-        sa.CheckConstraint("recovery_status IN ('ongoing', 'recovered', 'chronic')", name="ck_health_records_valid_recovery_status"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_health_records_animal_id_animals", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["expense_id"], ["other_expenses.id"], name="fk_health_records_expense_id_other_expenses", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_health_records_farm_id_farms", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "recovery_status IN ('ongoing', 'recovered', 'chronic')",
+            name="ck_health_records_valid_recovery_status",
+        ),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_health_records_animal_id_animals", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["expense_id"],
+            ["other_expenses.id"],
+            name="fk_health_records_expense_id_other_expenses",
+            ondelete="SET NULL",
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_health_records_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_health_records"),
     )
     op.create_index("ix_health_animal_date", "health_records", ["animal_id", "record_date"])
@@ -374,11 +481,20 @@ def upgrade() -> None:
         sa.Column("notes", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("method IN ('artificial_insemination', 'natural')", name="ck_breeding_records_valid_breeding_method"),
-        sa.CheckConstraint("outcome IN ('pending', 'conceived', 'failed')", name="ck_breeding_records_valid_breeding_outcome"),
+        sa.CheckConstraint(
+            "method IN ('artificial_insemination', 'natural')",
+            name="ck_breeding_records_valid_breeding_method",
+        ),
+        sa.CheckConstraint(
+            "outcome IN ('pending', 'conceived', 'failed')", name="ck_breeding_records_valid_breeding_outcome"
+        ),
         sa.CheckConstraint("cost >= 0", name="ck_breeding_records_non_negative_breeding_cost"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_breeding_records_animal_id_animals", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_breeding_records_farm_id_farms", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_breeding_records_animal_id_animals", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_breeding_records_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_breeding_records"),
     )
     op.create_index("ix_breeding_animal_date", "breeding_records", ["animal_id", "breeding_date"])
@@ -401,16 +517,40 @@ def upgrade() -> None:
         sa.Column("calf_notes", sa.Text(), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("status IN ('suspected', 'confirmed', 'calved', 'aborted', 'false_alarm')", name="ck_pregnancies_valid_pregnancy_status"),
-        sa.CheckConstraint("calf_gender IS NULL OR calf_gender IN ('female', 'male', 'twins', 'unknown')", name="ck_pregnancies_valid_calf_gender"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_pregnancies_animal_id_animals", ondelete="RESTRICT"),
-        sa.ForeignKeyConstraint(["breeding_record_id"], ["breeding_records.id"], name="fk_pregnancies_breeding_record_id_breeding_records", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["calf_animal_id"], ["animals.id"], name="fk_pregnancies_calf_animal_id_animals", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_pregnancies_farm_id_farms", ondelete="RESTRICT"),
+        sa.CheckConstraint(
+            "status IN ('suspected', 'confirmed', 'calved', 'aborted', 'false_alarm')",
+            name="ck_pregnancies_valid_pregnancy_status",
+        ),
+        sa.CheckConstraint(
+            "calf_gender IS NULL OR calf_gender IN ('female', 'male', 'twins', 'unknown')",
+            name="ck_pregnancies_valid_calf_gender",
+        ),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_pregnancies_animal_id_animals", ondelete="RESTRICT"
+        ),
+        sa.ForeignKeyConstraint(
+            ["breeding_record_id"],
+            ["breeding_records.id"],
+            name="fk_pregnancies_breeding_record_id_breeding_records",
+            ondelete="SET NULL",
+        ),
+        sa.ForeignKeyConstraint(
+            ["calf_animal_id"],
+            ["animals.id"],
+            name="fk_pregnancies_calf_animal_id_animals",
+            ondelete="SET NULL",
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_pregnancies_farm_id_farms", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_pregnancies"),
     )
     op.create_index("ix_pregnancies_farm_status", "pregnancies", ["farm_id", "status"])
-    op.create_index("ix_pregnancies_calving", "pregnancies", ["farm_id", "estimated_calving_date", "confirmed_calving_date"])
+    op.create_index(
+        "ix_pregnancies_calving",
+        "pregnancies",
+        ["farm_id", "estimated_calving_date", "confirmed_calving_date"],
+    )
 
     op.create_table(
         "notifications",
@@ -421,7 +561,12 @@ def upgrade() -> None:
         sa.Column("category", sa.String(length=30), nullable=False),
         sa.Column("notification_key", sa.String(length=150), nullable=True),
         sa.Column("template_key", sa.String(length=100), nullable=False),
-        sa.Column("template_params", postgresql.JSONB(astext_type=sa.Text()), nullable=False, server_default=sa.text("'{}'::jsonb")),
+        sa.Column(
+            "template_params",
+            postgresql.JSONB(astext_type=sa.Text()),
+            nullable=False,
+            server_default=sa.text("'{}'::jsonb"),
+        ),
         sa.Column("title", sa.String(length=200), nullable=False),
         sa.Column("body", sa.Text(), nullable=False),
         sa.Column("channel", sa.String(length=20), nullable=False, server_default="in_app"),
@@ -431,11 +576,22 @@ def upgrade() -> None:
         sa.Column("sent_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("category IN ('vaccination', 'pregnancy', 'calving', 'health_followup', 'payment_due', 'system')", name="ck_notifications_valid_notification_category"),
-        sa.CheckConstraint("channel IN ('in_app', 'push', 'both')", name="ck_notifications_valid_notification_channel"),
-        sa.ForeignKeyConstraint(["animal_id"], ["animals.id"], name="fk_notifications_animal_id_animals", ondelete="SET NULL"),
-        sa.ForeignKeyConstraint(["farm_id"], ["farms.id"], name="fk_notifications_farm_id_farms", ondelete="CASCADE"),
-        sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_notifications_user_id_users", ondelete="CASCADE"),
+        sa.CheckConstraint(
+            "category IN ('vaccination', 'pregnancy', 'calving', 'health_followup', 'payment_due', 'system')",
+            name="ck_notifications_valid_notification_category",
+        ),
+        sa.CheckConstraint(
+            "channel IN ('in_app', 'push', 'both')", name="ck_notifications_valid_notification_channel"
+        ),
+        sa.ForeignKeyConstraint(
+            ["animal_id"], ["animals.id"], name="fk_notifications_animal_id_animals", ondelete="SET NULL"
+        ),
+        sa.ForeignKeyConstraint(
+            ["farm_id"], ["farms.id"], name="fk_notifications_farm_id_farms", ondelete="CASCADE"
+        ),
+        sa.ForeignKeyConstraint(
+            ["user_id"], ["users.id"], name="fk_notifications_user_id_users", ondelete="CASCADE"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_notifications"),
     )
     op.create_index("ix_notifications_user_unread", "notifications", ["user_id", "is_read", "created_at"])
@@ -462,12 +618,20 @@ def upgrade() -> None:
         sa.Column("amount_paid", sa.Numeric(precision=10, scale=2), nullable=False, server_default="0.00"),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("plan_code IN ('free', 'premium_monthly', 'premium_yearly')", name="ck_subscriptions_valid_plan_code"),
-        sa.CheckConstraint("status IN ('active', 'expired', 'cancelled', 'pending')", name="ck_subscriptions_valid_subscription_status"),
+        sa.CheckConstraint(
+            "plan_code IN ('free', 'premium_monthly', 'premium_yearly')",
+            name="ck_subscriptions_valid_plan_code",
+        ),
+        sa.CheckConstraint(
+            "status IN ('active', 'expired', 'cancelled', 'pending')",
+            name="ck_subscriptions_valid_subscription_status",
+        ),
         sa.CheckConstraint("max_animals > 0", name="ck_subscriptions_positive_max_animals"),
         sa.CheckConstraint("max_farms > 0", name="ck_subscriptions_positive_max_farms"),
         sa.CheckConstraint("amount_paid >= 0", name="ck_subscriptions_non_negative_subscription_amount"),
-        sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_subscriptions_user_id_users", ondelete="RESTRICT"),
+        sa.ForeignKeyConstraint(
+            ["user_id"], ["users.id"], name="fk_subscriptions_user_id_users", ondelete="RESTRICT"
+        ),
         sa.PrimaryKeyConstraint("id", name="pk_subscriptions"),
     )
     op.create_index("ix_subscriptions_user_status", "subscriptions", ["user_id", "status"])
@@ -486,7 +650,12 @@ def upgrade() -> None:
         sa.Column("image_url", sa.Text(), nullable=True),
         sa.Column("target_url", sa.Text(), nullable=True),
         sa.Column("placement", sa.String(length=30), nullable=False, server_default="dashboard_banner"),
-        sa.Column("target_states", postgresql.JSONB(astext_type=sa.Text()), nullable=False, server_default=sa.text("'[]'::jsonb")),
+        sa.Column(
+            "target_states",
+            postgresql.JSONB(astext_type=sa.Text()),
+            nullable=False,
+            server_default=sa.text("'[]'::jsonb"),
+        ),
         sa.Column("starts_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("ends_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("is_active", sa.Boolean(), nullable=False, server_default=sa.text("true")),
@@ -494,12 +663,17 @@ def upgrade() -> None:
         sa.Column("clicks_count", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
-        sa.CheckConstraint("category IN ('cattle_feed', 'veterinary_products', 'dairy_equipment', 'animal_care')", name="ck_advertisements_valid_ad_category"),
+        sa.CheckConstraint(
+            "category IN ('cattle_feed', 'veterinary_products', 'dairy_equipment', 'animal_care')",
+            name="ck_advertisements_valid_ad_category",
+        ),
         sa.CheckConstraint("impressions_count >= 0", name="ck_advertisements_non_negative_impressions"),
         sa.CheckConstraint("clicks_count >= 0", name="ck_advertisements_non_negative_clicks"),
         sa.PrimaryKeyConstraint("id", name="pk_advertisements"),
     )
-    op.create_index("ix_ads_active_window", "advertisements", ["is_active", "placement", "starts_at", "ends_at"])
+    op.create_index(
+        "ix_ads_active_window", "advertisements", ["is_active", "placement", "starts_at", "ends_at"]
+    )
 
 
 def downgrade() -> None:

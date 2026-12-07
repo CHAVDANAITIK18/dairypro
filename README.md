@@ -53,4 +53,6 @@ npm run dev
 
 - **Phase 1:** Requirement Analysis, System Architecture, ER Diagram, API Spec, Roadmap & Risk Register — **Complete** ([docs/](./docs/))
 - **Phase 2:** UI/UX Design Tokens, Multilingual Setup (`gu`/`hi`/`en`), and Project Scaffolding — **Complete**
-- **Phase 3:** Database Design, 19 SQLAlchemy ORM Models & Alembic Initial Migration (`0001_initial_schema`) — **Models & Migration Verified** *(pending live PostgreSQL DB setup & `alembic upgrade head`)*
+- **Phase 3:** Database Design, 19 SQLAlchemy ORM Models & Alembic Initial Migration (`0001_initial_schema`) — **Models & Offline DDL Verified** *(pending live PostgreSQL DB `.env` setup & `alembic upgrade head`)*
+- **Phase 4:** Authentication (Mobile/Email, OTP Reset), Multi-Farm Management & Animal Management (CRUD, Search/Filter, Archive Protection, Photo Upload) — **Complete (Unit + Frontend Verified; Live DB Integration Test Pending `.env`)**
+- **Phase 5 (Next):** Milk Production, Customers, Milk Sales & Payments Management

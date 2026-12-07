@@ -15,10 +15,18 @@
     "exploreFeatures": "સુવિધાઓ જુઓ",
     "getStarted": "શરૂ કરો",
     "signIn": "લૉગિન કરો",
+    "signOut": "લૉગઆઉટ",
     "createAccount": "નવું ખાતું બનાવો",
     "forgotPassword": "પાસવર્ડ ભૂલી ગયા?",
     "activeFarm": "સક્રિય ફાર્મ",
-    "defaultFarmLabel": "મારું ડેરી ફાર્મ"
+    "defaultFarmLabel": "મારું ડેરી ફાર્મ",
+    "save": "સાચવો",
+    "cancel": "રદ કરો",
+    "edit": "ફેરફાર કરો",
+    "archive": "આર્કાઇવ કરો",
+    "search": "શોધો",
+    "all": "બધા",
+    "loginRequired": "આ સુવિધા વાપરવા માટે કૃપા કરીને લૉગિન કરો."
   },
   "nav": {
     "dashboard": "ડેશબોર્ડ",
@@ -66,10 +74,71 @@
       "monthlyRevenue": "માસિક વેચાણ (₹)",
       "netProfit": "ચોખ્ખો નફો (₹)"
     },
-    "setupBanner": "ડેટાબેઝ અને મોડ્યુલ ક્રમશઃ જોડાઈ રહ્યા છે — બધી 26 સ્ક્રીન નેવિગેશન તૈયાર છે."
+    "setupBanner": "મોડ્યુલ A અને B (લૉગિન, ફાર્મ અને પશુ વ્યવસ્થાપન) સક્રિય છે."
   },
   "welcome": {
     "headline": "તમારા ડેરી ફાર્મનું સંપૂર્ણ ડિજિટલ સંચાલન",
     "description": "દરેક ગાય અને ભેંસની ઓળખ, દૈનિક દૂધ, વેચાણ, રસીકરણ, ગર્ભાવસ્થા અને નફા-નુકસાનનો હિસાબ એક જ સ્થળે."
+  },
+  "auth": {
+    "identifier": "મોબાઇલ નંબર અથવા ઇમેઇલ",
+    "identifierPlaceholder": "9876543210 અથવા email@example.com",
+    "fullName": "પૂરું નામ",
+    "mobileNumber": "મોબાઇલ નંબર",
+    "email": "ઇમેઇલ (વૈકલ્પિક)",
+    "farmName": "ફાર્મનું નામ",
+    "password": "પાસવર્ડ",
+    "newPassword": "નવો પાસવર્ડ",
+    "otpCode": "6 અંકનો OTP",
+    "sendOtp": "OTP મોકલો",
+    "resetPassword": "પાસવર્ડ બદલો",
+    "noAccount": "નવા છો? અહીં નોંધણી કરો",
+    "haveAccount": "પહેલેથી ખાતું છે? લૉગિન કરો",
+    "passwordResetSuccess": "પાસવર્ડ સફળતાપૂર્વક બદલાયો. હવે લૉગિન કરો.",
+    "devOtpNotice": "ડેવલપમેન્ટ OTP",
+    "profileUpdated": "પ્રોફાઇલ અપડેટ થઈ ગઈ છે",
+    "myFarms": "મારા ડેરી ફાર્મ્સ",
+    "addFarm": "નવું ફાર્મ ઉમેરો",
+    "switchToFarm": "આ ફાર્મ પસંદ કરો",
+    "activeBadge": "સક્રિય",
+    "villageCity": "ગામ / શહેર",
+    "district": "જિલ્લો"
+  },
+  "animals": {
+    "searchPlaceholder": "નામ, કોડ અથવા કાન ટેગથી શોધો...",
+    "addNew": "નવું પશુ ઉમેરો",
+    "name": "પશુનું નામ",
+    "type": "પશુનો પ્રકાર",
+    "breed": "ઓલાદ (દા.ત. ગીર, મુર્રા)",
+    "earTag": "કાન ટેગ નંબર",
+    "dob": "જન્મ તારીખ",
+    "gender": "જાતિ",
+    "weight": "વજન (કિગ્રા)",
+    "purchaseDate": "ખરીદી તારીખ",
+    "purchasePrice": "ખરીદી કિંમત (₹)",
+    "status": "સ્થિતિ",
+    "notes": "નોંધ",
+    "photo": "પશુનો ફોટો",
+    "code": "પશુ ID",
+    "viewDetails": "વિગતો જુઓ",
+    "openIdCard": "ડિજિટલ ID કાર્ડ",
+    "savedSuccess": "પશુની માહિતી સફળતાપૂર્વક સાચવી છે",
+    "archivedConfirm": "આ પશુ આર્કાઇવ થઈ ગયું છે (જૂનો ઇતિહાસ સુરક્ષિત છે).",
+    "types": {
+      "cow": "ગાય",
+      "buffalo": "ભેંસ",
+      "goat": "બકરી",
+      "sheep": "ઘેટું",
+      "other": "અન્ય"
+    },
+    "genders": {
+      "female": "માદા",
+      "male": "નર"
+    },
+    "statuses": {
+      "active": "સક્રિય",
+      "sold": "વેચાયેલ",
+      "deceased": "મૃત્યુ"
+    }
   }
 }

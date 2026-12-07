@@ -55,7 +55,8 @@ class OtherExpense(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             postgresql_where=text("source_id IS NOT NULL"),
         ),
         CheckConstraint(
-            "category IN ('medicines', 'veterinary_fees', 'labour', 'electricity', 'equipment', 'transportation', 'other')",
+            "category IN ('medicines', 'veterinary_fees', 'labour', "
+            "'electricity', 'equipment', 'transportation', 'other')",
             name="valid_other_expense_category",
         ),
         CheckConstraint(

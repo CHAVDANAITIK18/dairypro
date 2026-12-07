@@ -29,6 +29,51 @@ API_MESSAGES: dict[str, dict[SupportedLanguage, str]] = {
         "hi": "यह बाहरी सेवा अभी कॉन्फ़िगर नहीं की गई है",
         "en": "External integration credentials are not configured",
     },
+    "account_exists": {
+        "gu": "આ મોબાઇલ નંબર અથવા ઇમેઇલ પહેલેથી નોંધાયેલ છે",
+        "hi": "यह मोबाइल नंबर या ईमेल पहले से पंजीकृत है",
+        "en": "An account with this mobile number or email already exists",
+    },
+    "invalid_credentials": {
+        "gu": "મોબાઇલ/ઇમેઇલ અથવા પાસવર્ડ ખોટો છે",
+        "hi": "मोबाइल/ईमेल या पासवर्ड गलत है",
+        "en": "Invalid mobile/email or password",
+    },
+    "invalid_otp": {
+        "gu": "OTP ખોટો છે અથવા સમય સમાપ્ત થઈ ગયો છે",
+        "hi": "OTP गलत है या समाप्त हो गया है",
+        "en": "OTP is invalid or expired",
+    },
+    "farm_not_found": {
+        "gu": "ફાર્મ મળ્યું નથી અથવા તમારી પાસે પરવાનગી નથી",
+        "hi": "फ़ार्म नहीं मिला या आपके पास अनुमति नहीं है",
+        "en": "Farm not found or access denied",
+    },
+    "last_farm_protected": {
+        "gu": "ઓછામાં ઓછું એક સક્રિય ફાર્મ રાખવું જરૂરી છે",
+        "hi": "कम से कम एक सक्रिय फ़ार्म रखना आवश्यक है",
+        "en": "At least one active farm must remain",
+    },
+    "plan_limit_reached": {
+        "gu": "તમારા વર્તમાન પ્લાનની મર્યાદા પૂર્ણ થઈ ગઈ છે",
+        "hi": "आपके वर्तमान प्लान की सीमा पूरी हो गई है",
+        "en": "Subscription plan limit reached",
+    },
+    "duplicate_ear_tag": {
+        "gu": "આ ફાર્મમાં આ કાન ટેગ નંબર પહેલેથી અસ્તિત્વમાં છે",
+        "hi": "इस फ़ार्म में यह ईयर टैग नंबर पहले से मौजूद है",
+        "en": "An animal with this ear tag already exists in the farm",
+    },
+    "duplicate_animal_code": {
+        "gu": "આ ફાર્મમાં આ પશુ કોડ પહેલેથી અસ્તિત્વમાં છે",
+        "hi": "इस फ़ार्म में यह पशु कोड पहले से मौजूद है",
+        "en": "An animal with this animal code already exists in the farm",
+    },
+    "invalid_image": {
+        "gu": "માત્ર માન્ય JPG, PNG અથવા WEBP ફોટો (મહત્તમ 5 MB) અપલોડ કરો",
+        "hi": "केवल मान्य JPG, PNG या WEBP फ़ोटो (अधिकतम 5 MB) अपलोड करें",
+        "en": "Please upload a valid JPG, PNG, or WEBP image (max 5 MB)",
+    },
 }
 
 

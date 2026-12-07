@@ -21,16 +21,12 @@ class Settings(BaseSettings):
     default_language: Literal["gu", "hi", "en"] = "gu"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    database_url: str = (
-        "postgresql+psycopg://dairypro:dairypro_dev_password@localhost:5432/dairypro"
-    )
+    database_url: str = "postgresql+psycopg://dairypro:dairypro_dev_password@localhost:5432/dairypro"
     test_database_url: str = (
         "postgresql+psycopg://dairypro:dairypro_dev_password@localhost:5432/dairypro_test"
     )
 
-    jwt_secret_key: str = Field(
-        default="dev-only-insecure-secret-key-change-before-production-32chars"
-    )
+    jwt_secret_key: str = Field(default="dev-only-insecure-secret-key-change-before-production-32chars")
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 30

@@ -8,17 +8,20 @@ import {
   PawPrint,
   Settings,
   Stethoscope,
+  User,
   Wallet,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 
+import { useAuth } from "../context/AuthContext";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const location = useLocation();
+  const { activeFarm, user, isAuthenticated } = useAuth();
 
   const sideLinks = [
     { to: "/", label: t("screens.dashboard"), icon: LayoutDashboard },
@@ -28,6 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/analytics", label: t("screens.analytics"), icon: Wallet },
     { to: "/veterinary", label: t("screens.veterinary"), icon: Stethoscope },
     { to: "/notifications", label: t("screens.notifications"), icon: Bell },
+    { to: "/profile", label: t("screens.profile"), icon: User },
     { to: "/settings", label: t("screens.settings"), icon: Settings },
   ];
 
@@ -47,10 +51,18 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mb-6">
             <BrandLogo />
           </div>
-          <div className="mb-5 rounded-xl border border-green-100 bg-green-50/70 p-3">
+          <Link
+            to="/profile"
+            className="mb-5 block rounded-xl border border-green-100 bg-green-50/70 p-3 hover:border-green-300"
+          >
             <div className="text-xs font-medium text-green-700">{t("common.activeFarm")}</div>
-            <div className="text-sm font-bold text-green-950">{t("common.defaultFarmLabel")}</div>
-          </div>
+            <div className="text-sm font-bold text-green-950">
+              {activeFarm?.name ?? t("common.defaultFarmLabel")}
+            </div>
+            {isAuthenticated && user && (
+              <div className="mt-0.5 text-xs text-slate-600">{user.full_name}</div>
+            )}
+          </Link>
           <nav className="flex-1 space-y-1.5" aria-label="Main Navigation">
             {sideLinks.map((item) => {
               const Icon = item.icon;

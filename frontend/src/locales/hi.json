@@ -15,10 +15,18 @@
     "exploreFeatures": "सुविधाएं देखें",
     "getStarted": "शुरू करें",
     "signIn": "लॉगिन करें",
+    "signOut": "लॉगआउट",
     "createAccount": "नया खाता बनाएं",
     "forgotPassword": "पासवर्ड भूल गए?",
     "activeFarm": "सक्रिय फ़ार्म",
-    "defaultFarmLabel": "मेरा डेयरी फ़ार्म"
+    "defaultFarmLabel": "मेरा डेयरी फ़ार्म",
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "edit": "संपादित करें",
+    "archive": "आर्काइव करें",
+    "search": "खोजें",
+    "all": "सभी",
+    "loginRequired": "इस सुविधा का उपयोग करने के लिए कृपया लॉगिन करें।"
   },
   "nav": {
     "dashboard": "डैशबोर्ड",
@@ -66,10 +74,71 @@
       "monthlyRevenue": "मासिक बिक्री (₹)",
       "netProfit": "शुद्ध लाभ (₹)"
     },
-    "setupBanner": "डेटाबेस और मॉड्यूल क्रमानुसार जुड़ रहे हैं — सभी 26 स्क्रीन नेविगेशन तैयार है।"
+    "setupBanner": "मॉड्यूल A और B (लॉगिन, फ़ार्म और पशु प्रबंधन) सक्रिय हैं।"
   },
   "welcome": {
     "headline": "आपके डेयरी फ़ार्म का संपूर्ण डिजिटल प्रबंधन",
     "description": "हर गाय और भैंस का डिजिटल कार्ड, दैनिक दूध, बिक्री, टीकाकरण, गर्भावस्था और लाभ-हानि का हिसाब एक ही मंच पर।"
+  },
+  "auth": {
+    "identifier": "मोबाइल नंबर या ईमेल",
+    "identifierPlaceholder": "9876543210 या email@example.com",
+    "fullName": "पूरा नाम",
+    "mobileNumber": "मोबाइल नंबर",
+    "email": "ईमेल (वैकल्पिक)",
+    "farmName": "फ़ार्म का नाम",
+    "password": "पासवर्ड",
+    "newPassword": "नया पासवर्ड",
+    "otpCode": "6 अंकों का OTP",
+    "sendOtp": "OTP भेजें",
+    "resetPassword": "पासवर्ड बदलें",
+    "noAccount": "नए हैं? यहाँ पंजीकरण करें",
+    "haveAccount": "पहले से खाता है? लॉगिन करें",
+    "passwordResetSuccess": "पासवर्ड सफलतापूर्वक बदल दिया गया। अब लॉगिन करें।",
+    "devOtpNotice": "डेवलपमेंट OTP",
+    "profileUpdated": "प्रोफ़ाइल अपडेट हो गई है",
+    "myFarms": "मेरे डेयरी फ़ार्म",
+    "addFarm": "नया फ़ार्म जोड़ें",
+    "switchToFarm": "यह फ़ार्म चुनें",
+    "activeBadge": "सक्रिय",
+    "villageCity": "गाँव / शहर",
+    "district": "जिला"
+  },
+  "animals": {
+    "searchPlaceholder": "नाम, कोड या टैग से खोजें...",
+    "addNew": "नया पशु जोड़ें",
+    "name": "पशु का नाम",
+    "type": "पशु का प्रकार",
+    "breed": "नस्ल (जैसे गिर, मुर्रा)",
+    "earTag": "ईयर टैग नंबर",
+    "dob": "जन्म तिथि",
+    "gender": "लिंग",
+    "weight": "वजन (किग्रा)",
+    "purchaseDate": "खरीद तिथि",
+    "purchasePrice": "खरीद मूल्य (₹)",
+    "status": "स्थिति",
+    "notes": "नोट्स",
+    "photo": "पशु की फ़ोटो",
+    "code": "पशु ID",
+    "viewDetails": "विवरण देखें",
+    "openIdCard": "डिजिटल ID कार्ड",
+    "savedSuccess": "पशु विवरण सफलतापूर्वक सहेजा गया",
+    "archivedConfirm": "पशु आर्काइव हो गया है (पुराना रिकॉर्ड सुरक्षित है)।",
+    "types": {
+      "cow": "गाय",
+      "buffalo": "भैंस",
+      "goat": "बकरी",
+      "sheep": "भेड़",
+      "other": "अन्य"
+    },
+    "genders": {
+      "female": "मादा",
+      "male": "नर"
+    },
+    "statuses": {
+      "active": "सक्रिय",
+      "sold": "बेचा गया",
+      "deceased": "मृत"
+    }
   }
 }

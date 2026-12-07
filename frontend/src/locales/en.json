@@ -15,10 +15,18 @@
     "exploreFeatures": "Explore Features",
     "getStarted": "Get Started",
     "signIn": "Sign In",
+    "signOut": "Sign Out",
     "createAccount": "Create Account",
     "forgotPassword": "Forgot Password?",
     "activeFarm": "Active Farm",
-    "defaultFarmLabel": "My Dairy Farm"
+    "defaultFarmLabel": "My Dairy Farm",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "archive": "Archive",
+    "search": "Search",
+    "all": "All",
+    "loginRequired": "Please sign in to access this feature."
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -66,10 +74,71 @@
       "monthlyRevenue": "Monthly Sales (₹)",
       "netProfit": "Net Profit (₹)"
     },
-    "setupBanner": "Database and API modules are being wired incrementally — all 26 screen routes are ready."
+    "setupBanner": "Modules A & B (Authentication, Multi-Farm, and Animal Management) are active."
   },
   "welcome": {
     "headline": "Complete Digital Management for Your Dairy Farm",
     "description": "Manage every cow and buffalo profile, digital QR ID card, daily milk, sales, vaccinations, breeding, and profit in one place."
+  },
+  "auth": {
+    "identifier": "Mobile Number or Email",
+    "identifierPlaceholder": "9876543210 or email@example.com",
+    "fullName": "Full Name",
+    "mobileNumber": "Mobile Number",
+    "email": "Email (Optional)",
+    "farmName": "Farm Name",
+    "password": "Password",
+    "newPassword": "New Password",
+    "otpCode": "6-Digit OTP",
+    "sendOtp": "Send OTP",
+    "resetPassword": "Reset Password",
+    "noAccount": "New here? Create an account",
+    "haveAccount": "Already have an account? Sign in",
+    "passwordResetSuccess": "Password reset successfully. Please sign in.",
+    "devOtpNotice": "Development OTP",
+    "profileUpdated": "Profile updated successfully",
+    "myFarms": "My Dairy Farms",
+    "addFarm": "Add New Farm",
+    "switchToFarm": "Select Farm",
+    "activeBadge": "Active",
+    "villageCity": "Village / City",
+    "district": "District"
+  },
+  "animals": {
+    "searchPlaceholder": "Search by name, code, or ear tag...",
+    "addNew": "Add Animal",
+    "name": "Animal Name",
+    "type": "Animal Type",
+    "breed": "Breed (e.g., Gir, Murrah)",
+    "earTag": "Ear Tag Number",
+    "dob": "Date of Birth",
+    "gender": "Gender",
+    "weight": "Weight (kg)",
+    "purchaseDate": "Purchase Date",
+    "purchasePrice": "Purchase Price (₹)",
+    "status": "Status",
+    "notes": "Notes",
+    "photo": "Animal Photo",
+    "code": "Animal ID",
+    "viewDetails": "View Details",
+    "openIdCard": "Digital ID Card",
+    "savedSuccess": "Animal profile saved successfully",
+    "archivedConfirm": "Animal has been archived (history preserved).",
+    "types": {
+      "cow": "Cow",
+      "buffalo": "Buffalo",
+      "goat": "Goat",
+      "sheep": "Sheep",
+      "other": "Other"
+    },
+    "genders": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "statuses": {
+      "active": "Active",
+      "sold": "Sold",
+      "deceased": "Deceased"
+    }
   }
 }

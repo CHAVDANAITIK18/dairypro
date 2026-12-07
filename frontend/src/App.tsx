@@ -1,31 +1,68 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { ALL_SCREENS } from "./app/routes";
+import { AuthProvider } from "./context/AuthContext";
+import {
+  AddAnimalScreen,
+  AnimalDetailsScreen,
+  AnimalsListScreen,
+} from "./screens/AnimalScreens";
+import {
+  ForgotPasswordScreen,
+  LoginScreen,
+  RegisterScreen,
+} from "./screens/AuthScreens";
 import { DashboardScreen } from "./screens/DashboardScreen";
 import { ModuleScaffoldScreen, SettingsScreen } from "./screens/ModuleScreens";
+import { ProfileScreen } from "./screens/ProfileScreen";
 import { SplashScreen } from "./screens/SplashScreen";
 import { WelcomeScreen } from "./screens/WelcomeScreen";
 
+const IMPLEMENTED_PATHS = new Set([
+  "/",
+  "/splash",
+  "/welcome",
+  "/login",
+  "/register",
+  "/forgot-password",
+  "/profile",
+  "/settings",
+  "/animals",
+  "/animals/new",
+  "/animals/sample",
+]);
+
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<DashboardScreen />} />
-      <Route path="/splash" element={<SplashScreen />} />
-      <Route path="/welcome" element={<WelcomeScreen />} />
-      <Route path="/settings" element={<SettingsScreen />} />
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<DashboardScreen />} />
+        <Route path="/splash" element={<SplashScreen />} />
+        <Route path="/welcome" element={<WelcomeScreen />} />
+        <Route path="/login" element={<LoginScreen />} />
+        <Route path="/register" element={<RegisterScreen />} />
+        <Route path="/forgot-password" element={<ForgotPasswordScreen />} />
+        <Route path="/profile" element={<ProfileScreen />} />
+        <Route path="/settings" element={<SettingsScreen />} />
+        <Route path="/animals" element={<AnimalsListScreen />} />
+        <Route path="/animals/new" element={<AddAnimalScreen />} />
+        <Route path="/animals/:id" element={<AnimalDetailsScreen />} />
 
-      {ALL_SCREENS.filter(
-        (s) => !["/", "/splash", "/welcome", "/settings"].includes(s.path),
-      ).map((screen) => (
+        {ALL_SCREENS.filter((s) => !IMPLEMENTED_PATHS.has(s.path)).map((screen) => (
+          <Route
+            key={screen.key}
+            path={screen.path}
+            element={<ModuleScaffoldScreen titleKey={screen.titleKey} />}
+          />
+        ))}
         <Route
-          key={screen.key}
-          path={screen.path}
-          element={<ModuleScaffoldScreen titleKey={screen.titleKey} />}
+          path="/animals/:id/id-card"
+          element={<ModuleScaffoldScreen titleKey="screens.digitalIdCard" />}
         />
-      ))}
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AuthProvider>
   );
 }
 

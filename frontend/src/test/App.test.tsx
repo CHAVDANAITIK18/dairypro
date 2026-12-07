@@ -6,7 +6,7 @@ import { AppRoutes } from "../App";
 import { ALL_SCREENS } from "../app/routes";
 import { setAppLanguage } from "../i18n";
 
-describe("DairyPro Phase 2 UI & Localization", () => {
+describe("DairyPro UI, Localization & Phase 4 Auth/Animals Routes", () => {
   beforeEach(() => {
     window.localStorage.clear();
     setAppLanguage("gu");
@@ -42,15 +42,22 @@ describe("DairyPro Phase 2 UI & Localization", () => {
     expect(screen.getByText("નમસ્તે ખેડૂત મિત્ર")).toBeInTheDocument();
   });
 
-  it("navigates to welcome and splash screens cleanly", () => {
+  it("renders login and registration screens in Gujarati", () => {
     render(
-      <MemoryRouter initialEntries={["/welcome"]}>
+      <MemoryRouter initialEntries={["/login"]}>
         <AppRoutes />
       </MemoryRouter>,
     );
+    expect(screen.getByLabelText("મોબાઇલ નંબર અથવા ઇમેઇલ")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "લૉગિન કરો" })).toBeInTheDocument();
+  });
 
-    expect(
-      screen.getByText("તમારા ડેરી ફાર્મનું સંપૂર્ણ ડિજિટલ સંચાલન"),
-    ).toBeInTheDocument();
+  it("prompts sign-in on animal management when unauthenticated", () => {
+    render(
+      <MemoryRouter initialEntries={["/animals"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("આ સુવિધા વાપરવા માટે કૃપા કરીને લૉગિન કરો.")).toBeInTheDocument();
   });
 });
